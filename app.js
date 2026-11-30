@@ -1,11 +1,6 @@
 import { renderPage } from './render.js';
 import { initReviewCarousel } from './src/components/review-carousel.js';
 import { matchesPortfolioCategory } from './src/data/portfolio-data.js';
-import { createElement } from 'react';
-import { createRoot } from 'react-dom/client';
-import GradientText from './src/components/GradientText.jsx';
-import ClickSpark from './src/components/ClickSpark.jsx';
-import Particles from './src/components/Particles.jsx';
 
 // Keep the prerendered DOM intact; only render in development or on fallback pages.
 const app = document.querySelector('#app');
@@ -87,6 +82,7 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && servicesDropdown.open) {
+    event.preventDefault();
     servicesDropdown.querySelector('summary').focus();
     closeServices();
   }
@@ -103,10 +99,20 @@ window.addEventListener('scroll', () => {
   if (!headerFrame) { headerFrame = true; requestAnimationFrame(updateHeader); }
 }, { passive: true });
 updateHeader();
-menuToggle?.addEventListener('click', () => {
-  const open = document.body.classList.toggle('menu-open');
+const setMenu = open => {
+  document.body.classList.toggle('menu-open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.querySelector('span').textContent = open ? 'Close' : 'Menu';
+};
+menuToggle?.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || event.defaultPrevented || !document.body.classList.contains('menu-open')) return;
+  setMenu(false);
+  menuToggle.focus();
+});
+// Leaving the mobile layout must not keep the page locked.
+window.matchMedia('(max-width: 680px)').addEventListener('change', event => {
+  if (!event.matches) setMenu(false);
 });
 
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -211,45 +217,21 @@ document.querySelectorAll('.portfolio-filter button').forEach(button => {
     });
     document.querySelectorAll('.portfolio-page .project-card').forEach(card => {
       card.hidden = !matchesPortfolioCategory({ categories: card.dataset.categories.split(' ') }, filter);
-      if (!card.hidden) card.classList.add('is-visible');
     });
     const empty = document.querySelector('.portfolio-empty');
     if (empty) empty.hidden = !!document.querySelector('.portfolio-page .project-card:not([hidden])');
   });
 });
 
-// Preserve inline emphasis and explicit line breaks while revealing each title line.
-const editorialHeadings = '.intro-statement h1, .about-hero h1, .service-intro h1, .closing-cta h2'
+// Split the page title into lines for its single load entrance (CSS only).
+const editorialHeadings = '.intro-statement h1, .about-hero h1, .service-intro h1'
   + (document.querySelector('.portfolio-page') ? ', .page-intro h1' : '');
 document.querySelectorAll(editorialHeadings).forEach(heading => {
-  heading.classList.add('title-reveal');
   heading.innerHTML = heading.innerHTML.split(/<br\s*\/?\s*>/i).map((line, index) =>
     `<span class="title-line"><span style="--line-delay:${index * 100}ms">${line}</span></span>`
   ).join('');
 });
-document.querySelectorAll('.project-grid').forEach(grid => {
-  grid.querySelectorAll('.project-card').forEach((card, index) => {
-    card.classList.add('card-reveal');
-    card.style.setProperty('--card-delay', `${(index % 3) * 100}ms`);
-  });
-});
-
-// Limit reveals to meaningful visual groups, rather than every text section.
-document.querySelectorAll('.qa-section, .qa-section .scroll-rise, .services-preview, .services-preview .scroll-rise, .clients-section, .approach').forEach(element => element.classList.remove('reveal', 'scroll-rise'));
-document.querySelectorAll('.about-belief, .sc-gallery, .sc-feature, .sc-photo-types').forEach(element => element.classList.add('scroll-rise'));
-document.querySelectorAll('.sc-cards').forEach(grid => {
-  [...grid.children].forEach((element, index) => {
-    element.classList.add('card-reveal');
-    element.style.setProperty('--card-delay', `${(index % 3) * 100}ms`);
-  });
-});
 document.querySelectorAll('[data-review-carousel]').forEach(root => initReviewCarousel(root, motionPreference));
-document.querySelectorAll('.approach-step, .principle-list article, .sc-process li').forEach(element => {
-  const number = element.querySelector('.approach-number, .sc-number, :scope > span');
-  if (number) number.classList.add('number-reveal');
-});
-document.querySelectorAll('.service-list, .about-principles, .sc-section--process .page-container').forEach(element => element.classList.add('divider-reveal'));
-
 // One selected visual gets a small pointer response; touch and reduced motion stay static.
 const parallaxVisual = document.querySelector('.about-feature-image');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -323,74 +305,3 @@ document.querySelectorAll('.qa-list details').forEach(details => {
     };
   });
 });
-
-const revealSelector = '.reveal, .scroll-rise, .title-reveal, .card-reveal, .number-reveal, .divider-reveal';
-motionPreference.addEventListener('change', event => {
-  if (event.matches) document.querySelectorAll(revealSelector).forEach(element => element.classList.add('is-visible'));
-});
-if ('IntersectionObserver' in window && !motionPreference.matches) {
-  document.documentElement.classList.add('motion-ready');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(revealSelector).forEach(element => observer.observe(element));
-} else {
-  document.querySelectorAll(revealSelector).forEach(element => element.classList.add('is-visible'));
-}
-
-const aboundGradientColors = ['#650000', '#A90000', '#EB1D25', '#FF4848', '#A90000'];
-document.querySelectorAll('.brand-gradient').forEach(element => {
-  const headline = element.textContent;
-  createRoot(element).render(createElement(GradientText, {
-    className: 'headline-gradient',
-    colors: aboundGradientColors,
-    animationSpeed: 6,
-    showBorder: false,
-    direction: 'horizontal',
-    pauseOnHover: false,
-    yoyo: true,
-  }, headline));
-});
-
-const particleSurface = document.querySelector('main');
-if (particleSurface) {
-  const particleMount = document.createElement('div');
-  particleMount.className = 'white-particles-mount';
-  particleMount.setAttribute('aria-hidden', 'true');
-  particleSurface.classList.add('page-particles-surface');
-  particleSurface.prepend(particleMount);
-  const particlesRoot = createRoot(particleMount);
-  particlesRoot.render(createElement(Particles, {
-    particleColors: ['#eb1d25'],
-    particleCount: 220,
-    particleSpread: 6,
-    speed: 0.06,
-    particleBaseSize: 70,
-    sizeRandomness: 0.8,
-    moveParticlesOnHover: false,
-    alphaParticles: true,
-    disableRotation: false,
-    pixelRatio: 1,
-    randomSeed: 20261009,
-    fillContainer: true,
-  }));
-}
-
-const clickSparkMount = document.createElement('div');
-clickSparkMount.className = 'click-spark-root';
-clickSparkMount.setAttribute('aria-hidden', 'true');
-document.body.append(clickSparkMount);
-createRoot(clickSparkMount).render(createElement(ClickSpark, {
-  sparkColor: '#eb1d25',
-  sparkSize: 10,
-  sparkRadius: 40,
-  sparkCount: 10,
-  duration: 400,
-  easing: 'ease-out',
-  extraScale: 1,
-}));
