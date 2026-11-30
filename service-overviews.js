@@ -13,7 +13,7 @@ const stories = {
   uniform: {
     intro: ['Made for your team. Designed for your brand.', '为团队而制作，为品牌而设计。'],
     sections: [
-      ['Uniform Types', '制服类型', 'cards', 'A consistent team look, suited to the way you work.', '根据团队的实际工作方式，打造统一的服装形象。', [['Corporate & Workwear', '企业制服、衬衫、Polo 衫与围裙'], ['Everyday & Events', '日常 T 恤、活动服与外套'], ['Sport & Teamwear', '球衣、运动服与团队服']]],
+      ['Uniform Types', '制服类型', 'cards', 'A consistent team look, suited to the way you work.', '根据团队的实际工作方式，打造统一的服装形象。', [['Corporate & Workwear', '企业与工作服', 'Corporate uniforms, shirts, polos and aprons.', '企业制服、衬衫、Polo 衫与围裙。'], ['Everyday & Events', '日常与活动', 'Everyday T-shirts, event wear and jackets.', '日常 T 恤、活动服与外套。'], ['Sport & Teamwear', '运动与团队', 'Jerseys, sportswear and team uniforms.', '球衣、运动服与团队服。']]],
       ['Materials & Customization', '面料与定制', 'materials', 'We help you choose the right feel, fit and finish.', '协助你选择合适的手感、版型与品牌制作方式。', [['Fabric', '面料', 'Cotton, blends and performance fabrics selected for comfort and use.', '根据舒适度与用途，选择棉、混纺或功能面料。'], ['Fit', '版型', 'Regular, relaxed or custom cuts for your team.', '为团队选择常规、宽松或定制裁剪。'], ['Printing & Embroidery', '印刷与刺绣', 'A suitable branding method for your artwork and garments.', '根据图案与服装，搭配适合的品牌制作工艺。']]],
       ['Our Process', '我们的流程', 'process', 'A clear path from your brief to a coordinated team look.', '从需求沟通到统一团队形象，每一步清晰衔接。', [['Brief & Select', '沟通需求与选款'], ['Design & Confirm', '确认设计、面料与尺码'], ['Produce & Deliver', '制作与交付']]],
     ],
@@ -114,7 +114,7 @@ export function renderServiceOverview(service, { nav, footer, cta, responsiveIma
   const sections = story.sections.map(([title,zh,layout,en,cn,items]) => {
     const header = `<header class="sc-heading"><h2>${title}</h2><p class="sc-subtitle" lang="zh-Hans">${zh}</p><p>${bi(en,cn)}</p></header>`;
     let content;
-    if (layout === 'cards') content = `<div class="sc-cards">${items.map((p,i)=>`<article>${image(assets[i])}<h3>${bi(...p)}</h3></article>`).join('')}</div>`;
+    if (layout === 'cards') content = `<div class="sc-cards">${items.map((p,i)=>`<article>${image(assets[i])}<h3>${bi(p[0],p[1])}</h3>${p[2] ? `<p>${bi(p[2],p[3])}</p>` : ''}</article>`).join('')}</div>`;
     else if (layout === 'gallery' || layout === 'photo-gallery') content = `<div class="sc-gallery">${assets.map((asset,i)=>image(asset,items[i],layout==='photo-gallery'?'(max-width: 700px) 90vw, 44vw':undefined)).join('')}</div>`;
     else if (layout === 'feature') content = `<div class="sc-feature">${image(slots.customization,null,'(max-width: 900px) 90vw, 45vw')}<ul>${items.map(p=>`<li>${bi(...p)}</li>`).join('')}</ul></div>`;
     else if (layout === 'process') content = `<ol class="sc-process">${items.map((p,i)=>`<li><span class="sc-number">0${i+1}</span><h3>${bi(...p)}</h3></li>`).join('')}</ol>`;
@@ -125,5 +125,5 @@ export function renderServiceOverview(service, { nav, footer, cta, responsiveIma
     return `<section class="sc-section sc-section--${layout}"><div class="page-container${composition}">${header}${content}</div></section>`;
   }).join('');
   const closing = cta().replace('<section class="closing-cta">', '<section class="closing-cta"><div class="page-container">').replace('</section>', '</div></section>');
-  return `${nav()}<main id="top" tabindex="-1" class="inner-page service-detail-page service-concise sc-page-${service.slug}"><section class="service-intro"><div class="page-container service-detail-split"><div class="service-detail-text"><h1>${service.title}</h1><p class="sc-hero-copy">${bi(...story.intro)}</p>${expertise}<a class="button button-dark" href="/contact">Send an enquiry · 发送询价 ${arrow}</a></div><figure class="service-detail-image">${responsiveImage(imagePath(slots.hero),service.alt,{sizes:'(max-width: 900px) 90vw, 45vw',loading:'eager',priority:'high'})}</figure></div></section>${sections}${closing}</main>${footer()}`;
+  return `${nav()}<main id="top" tabindex="-1" class="inner-page service-detail-page service-concise sc-page-${service.slug}"><section class="service-intro"><div class="page-container service-detail-split"><div class="service-detail-text"><h1>${service.title}</h1><p class="sc-hero-copy">${bi(...story.intro)}</p>${expertise}<a class="button button-dark" href="https://wa.me/60196609102" target="_blank" rel="noreferrer">WhatsApp us ${arrow}</a></div><figure class="service-detail-image">${responsiveImage(imagePath(slots.hero),service.alt,{sizes:'(max-width: 900px) 90vw, 45vw',loading:'eager',priority:'high'})}</figure></div></section>${sections}${closing}</main>${footer()}`;
 }

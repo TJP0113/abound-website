@@ -4,11 +4,15 @@
   "outputDirectory": "dist",
   "routes": [
     {
-      "src": "^/services/?$",
+      "src": "^/services/(?:index\\.html)?$",
       "headers": {
-        "Location": "/services/branding"
+        "Location": "/services"
       },
       "status": 308
+    },
+    {
+      "src": "^/services$",
+      "dest": "/services/index.html"
     },
     {
       "src": "^/work/?$",

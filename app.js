@@ -190,23 +190,6 @@ if (bannerElements.length > 1) {
   startBannerTimer();
 }
 
-document.querySelector('.contact-form')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const values = new FormData(form);
-  const subject = encodeURIComponent(`Project enquiry — ${values.get('name')}`);
-  const message = encodeURIComponent([
-    `Name: ${values.get('name')}`,
-    `Company: ${values.get('company') || 'Not provided'}`,
-    `Email: ${values.get('email')}`,
-    `Service: ${values.get('service') || 'Not specified'}`,
-    '',
-    values.get('details') || '',
-  ].join('\n'));
-  form.querySelector('.form-message').textContent = 'Your email app is opening with the enquiry details.';
-  window.location.href = `mailto:aboundcreation@gmail.com?subject=${subject}&body=${message}`;
-});
-
 document.querySelectorAll('.portfolio-filter button').forEach(button => {
   button.addEventListener('click', () => {
     const filter = button.dataset.filter;
@@ -224,8 +207,8 @@ document.querySelectorAll('.portfolio-filter button').forEach(button => {
 });
 
 // Split the page title into lines for its single load entrance (CSS only).
-const editorialHeadings = '.intro-statement h1, .about-hero h1, .service-intro h1'
-  + (document.querySelector('.portfolio-page') ? ', .page-intro h1' : '');
+const editorialHeadings = '.hero-overlay h1, .about-hero h1, .service-intro h1'
+  + (document.querySelector('.portfolio-page, .services-page') ? ', .page-intro h1' : '');
 document.querySelectorAll(editorialHeadings).forEach(heading => {
   heading.innerHTML = heading.innerHTML.split(/<br\s*\/?\s*>/i).map((line, index) =>
     `<span class="title-line"><span style="--line-delay:${index * 100}ms">${line}</span></span>`

@@ -30,6 +30,7 @@ export const portfolioProjects = [
     images: [asset('uniforms', 'professional-auto-detailing-shop', 'detail-01', '/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp', 'STICKJOBS black polo uniforms with yellow branding, shown from the front and back')],
     services: ['/services/uniform'], client: 'STICKJOBS', location: 'Johor Bahru',
     description: 'Custom uniforms and apparel design for brands and teams.',
+    descriptionZh: '为品牌与团队打造的定制制服与服装设计。',
     // Existing metadata preserved; optional for new projects, which get generated defaults.
     seo: {
       title: 'STICKJOBS Uniform Design | Abound Creation',
@@ -43,6 +44,7 @@ export const portfolioProjects = [
     images: [asset('branding', 'more-than-a-brand', 'detail-01', '/visuals/posting-02.jpg', 'Printed brand identity color system and visual design')],
     services: ['/services/branding'], client: null, location: null,
     description: 'A tactile identity system built from color, material and clear visual cues.',
+    descriptionZh: '以色彩、材质与清晰的视觉线索，建立有触感的品牌识别系统。',
     seo: {
       title: 'More Than a Brand: Visual Identity | Abound Creation',
       description: 'Explore More Than a Brand, an Abound Creation identity project bringing colour, materials and clear visual cues into a connected design system.',
@@ -55,6 +57,7 @@ export const portfolioProjects = [
     images: [asset('merchandise', 'everyday-objects', 'detail-01', '/visuals/posting-03.jpg', 'Branded merchandise and physical brand assets')],
     services: ['/services/merchandise'], client: null, location: null,
     description: 'Bringing a brand into daily life through considered physical pieces.',
+    descriptionZh: '以用心设计的实体物件，把品牌带进日常生活。',
     seo: {
       title: 'Everyday Objects: Branded Merchandise | Abound Creation',
       description: 'Discover Everyday Objects, an Abound Creation merchandise project bringing brand identity into useful, considered physical pieces.',

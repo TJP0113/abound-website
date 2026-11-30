@@ -46,7 +46,7 @@ for (const page of pages) {
   }
   assert.equal(highPriority, page.path === '/contact' ? 0 : 1, page.path + ': only primary content image receives high priority');
   for (const match of html.matchAll(/class="(?:project-image|service-topic-image scroll-rise)">(<img\b[^>]*>)/g)) {
-    if (page.path !== '/portfolio') assert.ok(match[1].includes('loading="lazy"'), page.path + ': below-fold image is lazy');
+    if (!['/portfolio', '/services'].includes(page.path)) assert.ok(match[1].includes('loading="lazy"'), page.path + ': below-fold image is lazy');
   }
 }
 
@@ -58,4 +58,4 @@ try {
     assert.equal(response.status, 200, src); assert.equal(response.headers.get('content-type'), 'image/webp');
   }
 } finally { await new Promise(resolve => server.close(resolve)); }
-console.log(`PASS: ${Object.keys(details).length} originals preserved, ${variants.size} responsive WebP files, all 13 pages have dimensions/srcset/sizes and correct LCP/lazy loading; WebP HTTP types verified.`);
+console.log(`PASS: ${Object.keys(details).length} originals preserved, ${variants.size} responsive WebP files, all ${pages.length} pages have dimensions/srcset/sizes and correct LCP/lazy loading; WebP HTTP types verified.`);

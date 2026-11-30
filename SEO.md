@@ -6,7 +6,7 @@ The website stays on Vite and plain JavaScript. `render.js` contains the origina
 page templates; `app.js` attaches the original interactions without replacing
 prerendered markup. No framework or runtime dependency was added.
 
-`seo.js` defines the 13 public routes, route-specific metadata, canonical URLs,
+`seo.js` defines the 14 public routes, route-specific metadata, canonical URLs,
 social image choices and business facts already displayed on the website.
 Business schema deliberately excludes unverified coordinates, reviews, prices
 and category claims. Existing English and Chinese page copy is preserved.

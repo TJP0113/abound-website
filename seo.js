@@ -9,6 +9,7 @@ export const pages = [
   ['/about', 'About Our Design Studio | Abound Creation', 'Meet Abound Creation, a design studio in Johor Bahru connecting brand identity, custom uniforms and merchandise through one thoughtful design process.', 'poster'],
   ['/portfolio', 'Branding, Uniform & Merchandise Portfolio | Abound Creation', 'Explore Abound Creation’s selected brand identity, uniform and merchandise projects, designed as connected expressions of each brand.', 'posting-02'],
   ['/contact', 'Contact Our Johor Bahru Studio | Abound Creation', 'Contact Abound Creation in Johor Jaya, Johor Bahru to discuss branding, uniforms, merchandise, photography and marketing for your next project.', 'business-card'],
+  ['/services', 'Brand Design Services in Johor Bahru | Abound Creation', 'See all Abound Creation services in Johor Bahru: branding, custom uniforms, graphic design, merchandise, photography and video, and marketing.', 'cover'],
   ['/services/branding', 'Branding & Logo Design in Johor Bahru | Abound Creation', 'Build a recognizable brand with Abound Creation in Johor Bahru. Explore brand direction, logo design, visual identity, applications and guidelines.', 'cover'],
   ['/services/uniform', 'Custom Uniform Design in Johor Bahru | Abound Creation', 'Explore custom uniforms and teamwear with Abound Creation in Johor Bahru, including garment design, fabric, fit, printing, embroidery and patches.', 'uniform'],
   ['/services/graphic', 'Graphic Design in Johor Bahru | Abound Creation', 'Abound Creation designs marketing graphics, corporate materials, print, packaging, event visuals and signage for consistent brand communication.', 'posting-02'],
@@ -29,7 +30,6 @@ export const redirects = {
     [`/work/${alias}`, `/portfolio/${project.slug}`],
   ]))),
   ...Object.fromEntries(portfolioProjects.map(project => [`/work/${project.slug}`, `/portfolio/${project.slug}`])),
-  '/services': '/services/branding',
   '/work': '/portfolio',
 };
 
