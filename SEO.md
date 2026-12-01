@@ -1,6 +1,6 @@
 # Phase 1 SEO
 
-Production origin: `https://abound-website-three.vercel.app` (temporary, set 2026-11-30 at the owner's request because `www.aboundcreation.com` had no DNS records). When the custom domain works, change `SITE_URL` in `seo.js`.
+Production origin: `https://www.aboundcreation.com` (live on Vercel since 2026-12-01; `aboundcreation.com` redirects to it).
 
 The website stays on Vite and plain JavaScript. `render.js` contains the original
 page templates; `app.js` attaches the original interactions without replacing

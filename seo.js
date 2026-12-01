@@ -1,7 +1,7 @@
 import { portfolioProjects } from './src/data/portfolio-data.js';
 import { socialImage } from './images.js';
 
-export const SITE_URL = 'https://abound-website-three.vercel.app';
+export const SITE_URL = 'https://www.aboundcreation.com';
 
 // These routes are the only indexable pages. Keep aliases out of the sitemap.
 export const pages = [
