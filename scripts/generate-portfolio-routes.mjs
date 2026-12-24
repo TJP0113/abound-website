@@ -3,7 +3,7 @@ import { portfolioProjects } from '../src/data/portfolio-data.js';
 
 // Keep non-project routing unchanged; derive exact project rules from the data.
 const config = JSON.parse(await readFile('vercel.json', 'utf8'));
-config.routes = config.routes.filter(rule => !rule.src || !/^\^\/(portfolio|work)\/[a-z0-9-]+(?:\/|\$)/.test(rule.src));
+config.routes = config.routes.filter(rule => !rule.src || !/^\^\/(portfolio|work)\/[a-z0-9-]+(?:\/|\$|\(\?:)/.test(rule.src));
 const projectRules = portfolioProjects.flatMap(project => [
   ...(project.aliases || []).flatMap(alias => [
     { src: `^/portfolio/${alias}(?:/(?:index\\.html)?)?$`, headers: { Location: `/portfolio/${project.slug}` }, status: 308 },

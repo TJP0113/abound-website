@@ -2,49 +2,49 @@
   "/visuals/business-card.jpg": {
     "width": 3000,
     "height": 3500,
-    "originalBytes": 964393,
-    "originalSha256": "06fdef2091f85ceabac8b4b448c34ab70f13f882e9f5865d201fbe367e431258",
+    "originalBytes": 1577397,
+    "originalSha256": "f294b977864dca1911213945b7f636032c0ad9b8130471c30acc69590a4dca26",
     "variants": [
       {
         "src": "/optimized/visuals/business-card-480.webp",
         "width": 480,
         "height": 560,
-        "bytes": 21854
+        "bytes": 21814
       },
       {
         "src": "/optimized/visuals/business-card-768.webp",
         "width": 768,
         "height": 896,
-        "bytes": 60602
+        "bytes": 60446
       },
       {
         "src": "/optimized/visuals/business-card-1200.webp",
         "width": 1200,
         "height": 1400,
-        "bytes": 154610
+        "bytes": 154766
       },
       {
         "src": "/optimized/visuals/business-card-1600.webp",
         "width": 1600,
         "height": 1867,
-        "bytes": 260672
+        "bytes": 260818
       },
       {
         "src": "/optimized/visuals/business-card-2400.webp",
         "width": 2400,
         "height": 2800,
-        "bytes": 481798
+        "bytes": 482680
       },
       {
         "src": "/optimized/visuals/business-card-3000.webp",
         "width": 3000,
         "height": 3500,
-        "bytes": 659766
+        "bytes": 658936
       }
     ],
     "default": "/optimized/visuals/business-card-1200.webp",
     "share": "/optimized/visuals/business-card-share.jpg",
-    "shareBytes": 236524
+    "shareBytes": 155159
   },
   "/visuals/cover.jpg": {
     "width": 3546,
@@ -91,7 +91,7 @@
     ],
     "default": "/optimized/visuals/cover-1200.webp",
     "share": "/optimized/visuals/cover-share.jpg",
-    "shareBytes": 83571
+    "shareBytes": 93929
   },
   "/visuals/poster.jpg": {
     "width": 2480,
@@ -138,7 +138,7 @@
     ],
     "default": "/optimized/visuals/poster-1200.webp",
     "share": "/optimized/visuals/poster-share.jpg",
-    "shareBytes": 508071
+    "shareBytes": 173792
   },
   "/visuals/posting-02.jpg": {
     "width": 4500,
@@ -185,7 +185,7 @@
     ],
     "default": "/optimized/visuals/posting-02-1200.webp",
     "share": "/optimized/visuals/posting-02-share.jpg",
-    "shareBytes": 598760
+    "shareBytes": 266129
   },
   "/visuals/posting-03.jpg": {
     "width": 4500,
@@ -232,7 +232,7 @@
     ],
     "default": "/optimized/visuals/posting-03-1200.webp",
     "share": "/optimized/visuals/posting-03-share.jpg",
-    "shareBytes": 480741
+    "shareBytes": 261115
   },
   "/visuals/uniform.jpg": {
     "width": 4500,
@@ -279,7 +279,7 @@
     ],
     "default": "/optimized/visuals/uniform-1200.webp",
     "share": "/optimized/visuals/uniform-share.jpg",
-    "shareBytes": 245170
+    "shareBytes": 123197
   },
   "/client-logos/client-01.png": {
     "width": 3251,
@@ -536,6 +536,6 @@
     ],
     "default": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover-1200.webp",
     "share": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover-share.jpg",
-    "shareBytes": 137788
+    "shareBytes": 111062
   }
 }

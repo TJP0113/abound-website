@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { once } from 'node:events';
-import { pages, SITE_URL, redirects, escapeHtml, businessSchema, sitemapXml, robotsTxt } from '../seo.js';
+import { pages, SITE_URL, redirects, escapeHtml, pageSchema, sitemapXml, robotsTxt } from '../seo.js';
 import { renderPage } from '../render.js';
 import { createPreviewServer } from './serve.mjs';
 
@@ -24,7 +24,8 @@ for (const page of pages) {
   assert.ok(html.includes(`property="og:image" content="${SITE_URL}${page.image}"`));
   await access('public' + page.image);
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  assert.deepEqual(schema, businessSchema());
+  assert.deepEqual(schema, pageSchema(page));
+  assert.ok(!/alt="[^"]*placeholder/i.test(html), `${page.path} placeholder alt text`);
   assert.ok(html.includes(`<div id="app" data-prerendered="true">${renderPage(page.path)}</div>`), `${page.path} static body`);
   const levels = [...main.matchAll(/<h([1-6])\b/g)].map(match => Number(match[1]));
   for (let i = 1; i < levels.length; i++) assert.ok(levels[i] <= levels[i - 1] + 1, `${page.path} heading hierarchy`);

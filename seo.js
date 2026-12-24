@@ -4,19 +4,20 @@ import { socialImage } from './images.js';
 export const SITE_URL = 'https://www.aboundcreation.com';
 
 // These routes are the only indexable pages. Keep aliases out of the sitemap.
+const teamPhoto = '/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp';
 export const pages = [
-  ['/', 'Brand Design Studio in Johor Bahru | Abound Creation', 'Abound Creation is a Johor Bahru design studio for branding, custom uniforms, graphic design, merchandise, photography and marketing.', 'cover'],
-  ['/about', 'About Our Design Studio | Abound Creation', 'Meet Abound Creation, a design studio in Johor Bahru connecting brand identity, custom uniforms and merchandise through one thoughtful design process.', 'poster'],
-  ['/portfolio', 'Branding, Uniform & Merchandise Portfolio | Abound Creation', 'Explore Abound Creation’s selected brand identity, uniform and merchandise projects, designed as connected expressions of each brand.', 'posting-02'],
-  ['/contact', 'Contact Our Johor Bahru Studio | Abound Creation', 'Contact Abound Creation in Johor Jaya, Johor Bahru to discuss branding, uniforms, merchandise, photography and marketing for your next project.', 'business-card'],
-  ['/services', 'Brand Design Services in Johor Bahru | Abound Creation', 'See all Abound Creation services in Johor Bahru: branding, custom uniforms, graphic design, merchandise, photography and video, and marketing.', 'cover'],
-  ['/services/branding', 'Branding & Logo Design in Johor Bahru | Abound Creation', 'Build a recognizable brand with Abound Creation in Johor Bahru. Explore brand direction, logo design, visual identity, applications and guidelines.', 'cover'],
-  ['/services/uniform', 'Custom Uniform Design in Johor Bahru | Abound Creation', 'Explore custom uniforms and teamwear with Abound Creation in Johor Bahru, including garment design, fabric, fit, printing, embroidery and patches.', 'uniform'],
-  ['/services/graphic', 'Graphic Design in Johor Bahru | Abound Creation', 'Abound Creation designs marketing graphics, corporate materials, print, packaging, event visuals and signage for consistent brand communication.', 'posting-02'],
-  ['/services/merchandise', 'Custom Branded Merchandise | Abound Creation', 'Create branded apparel, office goods, drinkware, event merchandise and packaging with Abound Creation, a design studio based in Johor Bahru.', 'posting-03'],
-  ['/services/photo-videography', 'Brand Photography & Video in Johor Bahru | Abound Creation', 'Explore product, corporate, brand, food and event photography, plus social media video content, with Abound Creation in Johor Bahru.', 'poster'],
-  ['/services/marketing-services', 'Marketing & Content Services | Abound Creation', 'Plan your brand communication, social media content and campaign visuals with Abound Creation’s marketing and content services in Johor Bahru.', 'business-card'],
-].map(([path, title, description, visual]) => ({ path, title, description, image: socialImage(`/visuals/${visual}.jpg`) })).concat(portfolioProjects.map(project => ({
+  ['/', 'Branding, Uniforms & Merchandise in Johor Bahru | Abound Creation', 'Johor Bahru design studio for logos, custom uniforms, merchandise, print, photography and marketing. 新山品牌设计、制服与周边定制。WhatsApp us to start.', teamPhoto],
+  ['/about', 'About Our Johor Bahru Design Studio 关于我们 | Abound Creation', 'Abound Creation is a design studio in Johor Bahru for logos, uniforms, merchandise and content. 位于新山的设计工作室，设计标志、制服、周边与内容。', '/visuals/poster.jpg'],
+  ['/portfolio', 'Uniform, Branding & Merchandise Work 作品 | Abound Creation', 'See uniform, branding and merchandise work by Abound Creation, a design studio in Johor Bahru. 查看新山设计工作室的制服、品牌与周边作品。', '/visuals/posting-02.jpg'],
+  ['/contact', 'Contact Us in Johor Bahru 联系我们 | Abound Creation', 'WhatsApp +60 19-660 9102 or find us at 4, Jalan Seroja 41, Taman Johor Jaya, Johor Bahru. Open Monday to Friday, 9am to 6pm. 新山设计工作室联系方式。', '/visuals/business-card.jpg'],
+  ['/services', 'Design Services in Johor Bahru 新山设计服务 | Abound Creation', 'Branding, custom uniforms, graphic design, merchandise, photography and marketing from one Johor Bahru studio. 品牌、制服、平面、周边、摄影与营销服务。', '/visuals/cover.jpg'],
+  ['/services/branding', 'Branding & Logo Design Johor Bahru 新山品牌设计 | Abound Creation', 'Logo design, colours, typography and brand guidelines for businesses in Johor Bahru. 新山标志设计与品牌识别，从标志、色彩、字体到使用规范。', '/visuals/business-card.jpg'],
+  ['/services/uniform', 'Custom Uniforms Johor Bahru 新山制服定制 | Abound Creation', 'Custom polos, shirts, T-shirts, aprons, jackets and jerseys in Johor Bahru, printed or embroidered. 新山制服定制：Polo 衫、T 恤、围裙、外套与球衣。', teamPhoto],
+  ['/services/graphic', 'Graphic Design Johor Bahru 新山平面设计 | Abound Creation', 'Posters, social media posts, packaging, business materials, signage and event graphics. 新山平面设计：海报、社交帖文、包装、企业物料与活动视觉。', '/visuals/posting-02.jpg'],
+  ['/services/merchandise', 'Custom Merchandise Johor Bahru 新山周边定制 | Abound Creation', 'Custom tote bags, caps, drinkware, office items and corporate gift sets with your logo. 新山周边与礼品定制：帆布袋、帽子、杯具、办公用品与礼品套装。', '/visuals/posting-03.jpg'],
+  ['/services/photo-videography', 'Photography & Video Johor Bahru 新山摄影 | Abound Creation', 'Product, food, team and event photography in Johor Bahru, plus short videos for social media. 新山产品、美食、团队与活动摄影，以及社交短视频拍摄。', '/visuals/cover.jpg'],
+  ['/services/marketing-services', 'Social Media & Marketing Johor Bahru 新山营销 | Abound Creation', 'Content planning, social media design, copywriting, short videos and ad creative in Johor Bahru. 新山社交媒体内容规划、设计、文案、短视频与广告素材。', '/visuals/poster.jpg'],
+].map(([path, title, description, visual]) => ({ path, title, description, image: socialImage(visual) })).concat(portfolioProjects.map(project => ({
   path: `/portfolio/${project.slug}`,
   title: project.seo?.title || `${project.title} | Abound Creation`,
   description: project.seo?.description || project.description || `Explore ${project.title}, an Abound Creation project.`,
@@ -51,17 +52,18 @@ export function businessSchema() {
   // Facts already displayed in the site's footer/contact page. No invented
   // reviews, coordinates, price ranges, awards or business categories.
   return {
-    '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'Organization'],
     '@id': `${SITE_URL}/#business`,
     name: 'Abound Creation',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/abound-logo.png`,
+    image: SITE_URL + socialImage(teamPhoto),
+    description: 'Design studio in Johor Bahru for branding, custom uniforms, graphic design, merchandise, photography and marketing.',
     email: 'aboundcreation@gmail.com',
     telephone: '+60 19-660 9102',
     contactPoint: [
-      { '@type': 'ContactPoint', telephone: '+60 19-660 9102' },
-      { '@type': 'ContactPoint', telephone: '+60 13-776 6128' },
+      { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+60 19-660 9102' },
+      { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+60 13-776 6128' },
     ],
     address: {
       '@type': 'PostalAddress',
@@ -71,6 +73,7 @@ export function businessSchema() {
       addressRegion: 'Johor',
       addressCountry: 'MY',
     },
+    hasMap: 'https://maps.google.com/?q=4+Jalan+Seroja+41+Taman+Johor+Jaya+Johor+Bahru',
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -83,12 +86,42 @@ export function businessSchema() {
   };
 }
 
+const serviceNames = {
+  branding: 'Branding and logo design', uniform: 'Custom uniforms', graphic: 'Graphic design',
+  merchandise: 'Custom merchandise', 'photo-videography': 'Photography and video', 'marketing-services': 'Social media and marketing',
+};
+const sectionNames = { about: 'About', services: 'Services', portfolio: 'Portfolio', contact: 'Contact' };
+
+// One linked graph per page: the business, the website (its name in Google),
+// the breadcrumb trail, and the service on service pages.
+export function pageSchema(page) {
+  const business = businessSchema();
+  const graph = [business, {
+    '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: 'Abound Creation',
+    publisher: { '@id': business['@id'] }, inLanguage: ['en', 'zh-Hans'],
+  }];
+  const [section, slug] = page.path.split('/').filter(Boolean);
+  if (section) {
+    const trail = [['Home', '/'], [sectionNames[section], `/${section}`]];
+    if (slug) trail.push([serviceNames[slug] || portfolioProjects.find(project => project.slug === slug).title, page.path]);
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map(([name, path], index) => ({ '@type': 'ListItem', position: index + 1, name, item: SITE_URL + path })),
+    });
+  }
+  if (section === 'services' && slug) graph.push({
+    '@type': 'Service', '@id': `${SITE_URL}${page.path}#service`, name: serviceNames[slug], description: page.description,
+    url: SITE_URL + page.path, provider: { '@id': business['@id'] }, areaServed: { '@type': 'City', name: 'Johor Bahru' },
+  });
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
 export function seoHead(page) {
   if (!page) return '<title>Page Not Found | Abound Creation</title>\n<meta name="robots" content="noindex, follow" />';
   const url = SITE_URL + page.path;
   const title = escapeHtml(page.title), description = escapeHtml(page.description);
   const image = SITE_URL + page.image;
-  const schema = JSON.stringify(businessSchema()).replace(/</g, '\\u003c');
+  const schema = JSON.stringify(pageSchema(page)).replace(/</g, '\\u003c');
   return `<title>${title}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${url}" />
@@ -98,7 +131,10 @@ export function seoHead(page) {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Abound Creation" />
     <meta property="og:locale" content="en_MY" />
+    <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:image" content="${image}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${escapeHtml('Abound Creation — ' + page.title.split(' | ')[0])}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />

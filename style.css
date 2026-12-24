@@ -1364,3 +1364,10 @@ main p.zh.zh-title { font-size: 17px; }
 .contact-details .working-hours { margin: 0; padding: 0; border: 0; }
 @media (max-width: 900px), (pointer: coarse) { .contact-links { gap: 0; } .contact-links a { min-height: 44px; display: flex; align-items: center; } }
 @media (max-width: 680px) { .contact-details .contact-aside { grid-template-columns: 1fr; padding: 24px; } }
+
+/* Service headings now name the service and the city, so they run longer. */
+.service-concise .service-detail-text h1 { font-size: clamp(38px, 4.6vw, 68px); text-wrap: balance; overflow-wrap: normal; margin-bottom: 12px; }
+.service-concise .service-detail-text .sc-hero-zh { font-size: 20px; line-height: 1.4; margin: 0 0 var(--space-md); color: var(--ink); }
+.sc-project-link { display: inline-flex; margin: 14px 0 0 22px; }
+.case-links { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+@media (max-width: 700px) { .sc-project-link { margin: 18px 0 0; } }

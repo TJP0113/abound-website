@@ -18,6 +18,12 @@ sources += sorted((PUBLIC / "client-logos").glob("*.png"))
 sources += [PUBLIC / "abound-logo.png"]
 sources += sorted(source for source in (PUBLIC / "images").rglob("*")
                   if source.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"})
+# WhatsApp, Facebook and Google show link previews in landscape. Each crop keeps
+# the subject in frame and leaves out lettering that would be cut off.
+SHARE_SIZE = (1200, 630)
+SHARE_FOCUS = {"business-card": (0.5, 0.2), "cover": (1, 0.5), "poster": (0.5, 0),
+               "posting-02": (0.5, 0.45), "posting-03": (0.5, 0.62), "uniform": (0.5, 0.6),
+               "professional-auto-detailing-shop-cover": (0.5, 0.04)}
 manifest = {}
 for source in sources:
     relative = source.relative_to(PUBLIC)
@@ -53,10 +59,9 @@ for source in sources:
                  "originalSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                  "variants": variants, "default": default["src"]}
         if not transparent:
-            # Sharing crawlers receive a smaller JPEG, with the same aspect ratio.
-            share_width = min(1200, width)
             share = folder / f"{source.stem}-share.jpg"
-            image.resize((share_width, round(height * share_width / width)), Image.Resampling.LANCZOS).save(
+            ImageOps.fit(image, SHARE_SIZE, Image.Resampling.LANCZOS,
+                         centering=SHARE_FOCUS.get(source.stem, (0.5, 0.5))).save(
                 share, "JPEG", quality=92, subsampling=0, optimize=True,
                 icc_profile=original.info.get("icc_profile", b""))
             entry["share"] = "/" + share.relative_to(PUBLIC).as_posix()

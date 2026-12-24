@@ -9,7 +9,9 @@ prerendered markup. No framework or runtime dependency was added.
 `seo.js` defines the 14 public routes, route-specific metadata, canonical URLs,
 social image choices and business facts already displayed on the website.
 Business schema deliberately excludes unverified coordinates, reviews, prices
-and category claims. Existing English and Chinese page copy is preserved.
+and category claims. `pageSchema()` adds the website, breadcrumb and service
+entries for each page. Titles and descriptions carry both English and Chinese
+search terms, since the pages are bilingual.
 
 ## Build and check
 
@@ -39,8 +41,8 @@ the local static preview. After a deployment, check the same paths on the live
 domain to confirm the host applied `vercel.json`. No deployment is part of this
 change.
 
-Social cards currently use existing route-relevant images. Resizing oversized
-images and generating dedicated social crops remain a later performance task.
+Social cards use 1200 × 630 crops made by `scripts/optimize-images.py`
+(`SHARE_FOCUS` sets which part of each picture is kept).
 No measured Core Web Vitals improvement is claimed by this phase.
 
 When adding a page, update `seo.js`, the renderer and the explicit mappings in
