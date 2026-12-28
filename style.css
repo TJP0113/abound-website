@@ -394,8 +394,10 @@ a.card:hover h3 { color: var(--accent-deep); }
 @media (hover: hover) { .work-next:hover, .round-controls button:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; } }
 :is(.work-next, .round-controls) svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 
-.client-logos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 24px; align-items: center; margin-top: clamp(36px, 4.2vw, 64px) !important; padding: 44px 0 !important; border-block: 1px solid #dcdcde; }
-.client-logos img { height: 58px; object-fit: contain; }
+.client-logos { position: relative; display: flex; gap: clamp(48px, 5vw, 84px); align-items: center; margin: clamp(36px, 4.2vw, 64px) calc(var(--side-end) * -1) 0 0 !important; padding: 44px 0 !important; overflow-x: auto; scrollbar-width: none; border-block: 1px solid #dcdcde; }
+.client-logos::-webkit-scrollbar { display: none; }
+.client-logos li { flex: 0 0 170px; }
+.client-logos img { height: 64px; object-fit: contain; }
 
 .reviews { display: grid; grid-template-columns: 5fr 7fr; column-gap: 24px; }
 .reviews-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; padding-top: 40px; }
@@ -424,8 +426,6 @@ a.card:hover h3 { color: var(--accent-deep); }
 .faq-answer { overflow: hidden; }
 .faq details p { max-width: 46em; padding-bottom: 26px; color: #3c3c3e; }
 .faq p .zh { margin-top: 4px; }
-
-@media (min-width: 701px) { .client-logos [aria-hidden] { display: none; } }
 
 /* ---------- Inner pages ---------- */
 .page-hero { padding-top: clamp(40px, 5.8vw, 96px); padding-bottom: clamp(52px, 6.1vw, 100px); border-bottom: 1px solid #d2d2d4; }
@@ -584,8 +584,7 @@ a.card:hover h3 { color: var(--accent-deep); }
   .service-cells a:nth-child(n + 3) { border-top: 1px solid #c4c4c6; }
   .work-track { gap: 14px; }
   .work-next { width: 52px; height: 52px; top: 218px; right: 20px; }
-  .client-logos { display: flex; gap: 40px; margin-right: calc(var(--side-end) * -1) !important; padding: 28px 0 !important; overflow-x: auto; scrollbar-width: none; }
-  .client-logos::-webkit-scrollbar { display: none; }
+  .client-logos { gap: 40px; padding: 28px 0 !important; }
   .client-logos li { flex: 0 0 124px; }
   .client-logos img { height: 52px; }
   .reviews { display: flex; flex-direction: column; }

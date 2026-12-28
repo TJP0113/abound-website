@@ -155,27 +155,29 @@ document.querySelectorAll('[data-scroller]').forEach(root => {
   update();
 });
 
-// Phones: client logos drift sideways in a seamless loop and can be swiped by hand.
+// Client logos drift sideways in a seamless loop, however many there are, and can be swiped by hand.
 document.querySelectorAll('.client-logos').forEach(track => {
-  const phone = window.matchMedia('(max-width: 700px)');
   const originals = [...track.children];
-  let frame = 0, last = 0, position = 0, holdUntil = 0, visible = false;
+  let frame = 0, last = 0, position = 0, holdUntil = 0, visible = false, hovered = false;
+  const loopWidth = () => track.children[originals.length].offsetLeft - originals[0].offsetLeft;
+  const addCopy = () => originals.forEach(item => {
+    const copy = item.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelector('img').alt = '';
+    track.append(copy);
+  });
+  // One spare set, plus as many as a wide screen needs to stay filled.
   const addCopies = () => {
-    if (track.children.length > originals.length) return;
-    originals.forEach(item => {
-      const copy = item.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      copy.querySelector('img').alt = '';
-      track.append(copy);
-    });
+    if (track.children.length === originals.length) addCopy();
+    while (track.scrollWidth < loopWidth() + track.clientWidth + 8) addCopy();
   };
   const step = now => {
     const elapsed = Math.min(now - last, 50);
     last = now;
-    const loop = track.children[originals.length].offsetLeft - originals[0].offsetLeft;
+    const loop = loopWidth();
     // A swipe or its momentum moved the row: follow it, then resume after a rest.
     if (Math.abs(track.scrollLeft - position) > 2) { position = track.scrollLeft; holdUntil = Math.max(holdUntil, now + 1500); }
-    if (now > holdUntil) {
+    if (now > holdUntil && !hovered) {
       position += elapsed * .035;
       if (position >= loop) position -= loop;
       track.scrollLeft = position;
@@ -184,7 +186,7 @@ document.querySelectorAll('.client-logos').forEach(track => {
   };
   const update = () => {
     cancelAnimationFrame(frame);
-    if (!phone.matches || motionPreference.matches || !visible) return;
+    if (motionPreference.matches || !visible) return;
     addCopies();
     position = track.scrollLeft;
     last = performance.now();
@@ -193,7 +195,9 @@ document.querySelectorAll('.client-logos').forEach(track => {
   track.addEventListener('touchstart', () => { holdUntil = Infinity; }, { passive: true });
   ['touchend', 'touchcancel'].forEach(name => track.addEventListener(name, () => { holdUntil = performance.now() + 2500; }, { passive: true }));
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(track);
-  phone.addEventListener('change', update);
+  track.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; });
+  track.addEventListener('pointerleave', () => { hovered = false; });
+  window.addEventListener('resize', update);
   motionPreference.addEventListener('change', update);
 });
 
