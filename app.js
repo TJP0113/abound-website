@@ -117,18 +117,58 @@ window.matchMedia('(max-width: 700px)').addEventListener('change', event => {
 
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Split the page title into lines for its single load entrance (CSS only).
-document.querySelectorAll('main h1').forEach(heading => {
+// iOS only applies :active press feedback when a touch listener exists.
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+// Moving between pages: the clicked project's photo grows into the cover on the next page.
+const linkedPhoto = link => link.querySelector('.project-image img, .photo:first-child img');
+let clickedPhoto = null;
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="/portfolio/"]');
+  clickedPhoto = link && linkedPhoto(link);
+});
+window.addEventListener('pageswap', event => {
+  if (!event.viewTransition || !clickedPhoto) return;
+  document.querySelector('.case-cover .case-image')?.style.setProperty('view-transition-name', 'none');
+  clickedPhoto.style.viewTransitionName = 'project-photo';
+});
+window.addEventListener('pageshow', () => {
+  if (clickedPhoto) clickedPhoto.style.viewTransitionName = '';
+  document.querySelector('.case-cover .case-image')?.style.removeProperty('view-transition-name');
+  clickedPhoto = null;
+});
+// Fetch the large cover as soon as someone reaches for a project, so it is ready on arrival.
+document.querySelectorAll('a[href^="/portfolio/"]').forEach(link => {
+  const photo = linkedPhoto(link);
+  if (!photo?.srcset) return;
+  const preload = () => { const cover = new Image(); cover.sizes = '100vw'; cover.srcset = photo.srcset; };
+  ['pointerenter', 'touchstart', 'focus'].forEach(name => link.addEventListener(name, preload, { once: true, passive: true }));
+});
+
+// Split the page title into lines for its entrance (CSS only). It plays on arrival at the site;
+// between pages the page transition does that job.
+const cameFromSite = 'onpagereveal' in window && document.referrer.startsWith(`${location.origin}/`);
+if (!cameFromSite) document.querySelectorAll('main h1').forEach(heading => {
   heading.innerHTML = heading.innerHTML.split(/<br\s*\/?\s*>/i).map((line, index) =>
     `<span class="title-line"><span style="--line-delay:${index * 100}ms">${line}</span></span>`
   ).join('');
 });
 
+let filterRun = 0;
 document.querySelectorAll('.filters button').forEach(button => {
   button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
     document.querySelectorAll('.filters button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    document.querySelectorAll('.project').forEach(project => {
+    const list = [...document.querySelectorAll('.project')];
+    const apply = () => list.forEach(project => {
       project.hidden = !matchesPortfolioCategory({ categories: project.dataset.categories.split(' ') }, button.dataset.filter);
+    });
+    if (!document.startViewTransition || motionPreference.matches) { apply(); return; }
+    // Name each project for the length of the move, so the remaining ones glide to their new place.
+    const run = ++filterRun;
+    list.forEach((project, index) => { project.style.viewTransitionName = `project-${index}`; });
+    document.startViewTransition(apply).finished.catch(() => {}).finally(() => {
+      if (run === filterRun) list.forEach(project => { project.style.viewTransitionName = ''; });
     });
   });
 });
@@ -152,11 +192,13 @@ document.querySelectorAll('[data-scroller]').forEach(root => {
   });
   track.addEventListener('scroll', update, { passive: true });
   // Mouse users can drag the row; touch already scrolls natively.
-  let startX = 0, startLeft = 0, pointer = null, dragged = false;
+  let startX = 0, startLeft = 0, pointer = null, dragged = false, glide = 0, trail = [];
+  const stopGlide = () => { cancelAnimationFrame(glide); track.classList.remove('is-gliding'); };
+  ['pointerdown', 'wheel', 'keydown'].forEach(name => root.addEventListener(name, stopGlide, { capture: true, passive: true }));
   track.addEventListener('dragstart', event => event.preventDefault());
   track.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    pointer = event.pointerId; startX = event.clientX; startLeft = track.scrollLeft; dragged = false;
+    pointer = event.pointerId; startX = event.clientX; startLeft = track.scrollLeft; dragged = false; trail = [];
   });
   track.addEventListener('pointermove', event => {
     if (event.pointerId !== pointer) return;
@@ -164,11 +206,34 @@ document.querySelectorAll('[data-scroller]').forEach(root => {
     if (!dragged && Math.abs(distance) < 6) return;
     if (!dragged) { dragged = true; track.classList.add('is-dragging'); track.setPointerCapture(pointer); }
     track.scrollLeft = startLeft - distance;
+    trail = [...trail.filter(point => event.timeStamp - point.time < 100), { time: event.timeStamp, x: event.clientX }];
   });
+  // After letting go, carry the speed on and settle on the nearest project.
+  const coast = now => {
+    const [first, last] = [trail[0], trail.at(-1)];
+    const speed = first && last.time > first.time && now - last.time < 80 ? (first.x - last.x) / (last.time - first.time) : 0;
+    const from = track.scrollLeft;
+    const aim = from + speed * 260;
+    const base = track.firstElementChild.offsetLeft;
+    const stops = [...track.children].map(card => Math.min(card.offsetLeft - base, max()));
+    const to = stops.reduce((best, stop) => Math.abs(stop - aim) < Math.abs(best - aim) ? stop : best);
+    if (motionPreference.matches) { track.scrollLeft = to; return; }
+    const duration = Math.min(700, 320 + Math.abs(to - from) * .5);
+    let start = 0;
+    track.classList.add('is-gliding');
+    const step = time => {
+      start ||= time;
+      const progress = Math.min((time - start) / duration, 1);
+      track.scrollLeft = from + (to - from) * (1 - (1 - progress) ** 3);
+      if (progress < 1) glide = requestAnimationFrame(step); else stopGlide();
+    };
+    glide = requestAnimationFrame(step);
+  };
   const endDrag = event => {
     if (event.pointerId !== pointer) return;
     pointer = null;
     track.classList.remove('is-dragging');
+    if (dragged) coast(event.timeStamp);
   };
   ['pointerup', 'pointercancel'].forEach(name => window.addEventListener(name, endDrag));
   // Letting go after a drag must not open the project.

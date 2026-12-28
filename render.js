@@ -183,7 +183,7 @@ function projectCard(project, { heading = 'h3', sizes }) {
 function projectPhotos(project, eager = false) {
   const photos = project.images.slice(0, 3);
   const shares = { 1: [.5], 2: [.29, .21], 3: [.35, .15, .15] }[photos.length];
-  return `<div class="photos photos-${photos.length}">${photos.map((entry, index) => photo(imagePath(entry), { alt: entry.alt || project.alt, focus: entry.focus || imageFocus[imagePath(entry)], sizes: columnSizes(shares[index], index && photos.length === 3 ? '45vw' : undefined), loading: eager && index === 0 ? 'eager' : 'lazy', priority: eager && index === 0 ? 'high' : 'auto' })).join('')}</div>`;
+  return `<div class="photos photos-${photos.length}">${photos.map((entry, index) => `<span class="photo">${photo(imagePath(entry), { alt: entry.alt || project.alt, focus: entry.focus || imageFocus[imagePath(entry)], sizes: columnSizes(shares[index], index && photos.length === 3 ? '45vw' : undefined), loading: eager && index === 0 ? 'eager' : 'lazy', priority: eager && index === 0 ? 'high' : 'auto' })}</span>`).join('')}</div>`;
 }
 
 function homeReviews() {
