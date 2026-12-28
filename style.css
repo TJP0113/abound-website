@@ -394,7 +394,7 @@ a.card:hover h3 { color: var(--accent-deep); }
 @media (hover: hover) { .work-next:hover, .round-controls button:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; } }
 :is(.work-next, .round-controls) svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 
-.client-logos { position: relative; display: flex; gap: clamp(48px, 5vw, 84px); align-items: center; margin: clamp(36px, 4.2vw, 64px) calc(var(--side-end) * -1) 0 0 !important; padding: 44px 0 !important; overflow-x: auto; scrollbar-width: none; border-block: 1px solid #dcdcde; }
+.client-logos { position: relative; display: flex; gap: clamp(48px, 5vw, 84px); align-items: center; margin: clamp(36px, 4.2vw, 64px) calc(var(--side-end) * -1) 0 0 !important; padding: 12px 0 !important; overflow-x: auto; scrollbar-width: none; }
 .client-logos::-webkit-scrollbar { display: none; }
 .client-logos li { flex: 0 0 170px; }
 .client-logos img { height: 64px; object-fit: contain; }
@@ -584,7 +584,7 @@ a.card:hover h3 { color: var(--accent-deep); }
   .service-cells a:nth-child(n + 3) { border-top: 1px solid #c4c4c6; }
   .work-track { gap: 14px; }
   .work-next { width: 52px; height: 52px; top: 218px; right: 20px; }
-  .client-logos { gap: 40px; padding: 28px 0 !important; }
+  .client-logos { gap: 40px; padding: 8px 0 !important; }
   .client-logos li { flex: 0 0 124px; }
   .client-logos img { height: 52px; }
   .reviews { display: flex; flex-direction: column; }
