@@ -238,7 +238,7 @@ function home() {
         <button class="work-next" type="button" aria-label="Show more projects" data-scroller-next hidden>${flatArrow('right')}</button></div>`, 'follows', 'aria-labelledby="work-title"')}
 
       ${section(`${titleRow('我们的客户', 'Our <b>clients</b>', 'We’re proud to work alongside people building something meaningful.', '很荣幸与用心经营事业的客户同行。')}
-        <ul class="client-logos">${clientLogos.map(([src, name]) => `<li>${responsiveImage(src, name, { sizes: '(max-width: 700px) 28vw, 170px' })}</li>`).join('')}</ul>`, 'follows')}
+        <ul class="client-logos">${clientLogos.map(([src, name]) => `<li>${responsiveImage(src, name, { sizes: '(max-width: 700px) 124px, 170px' })}</li>`).join('')}</ul>`, 'follows')}
 
       ${homeReviews()}
 

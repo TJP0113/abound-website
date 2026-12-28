@@ -425,6 +425,8 @@ a.card:hover h3 { color: var(--accent-deep); }
 .faq details p { max-width: 46em; padding-bottom: 26px; color: #3c3c3e; }
 .faq p .zh { margin-top: 4px; }
 
+@media (min-width: 701px) { .client-logos [aria-hidden] { display: none; } }
+
 /* ---------- Inner pages ---------- */
 .page-hero { padding-top: clamp(40px, 5.8vw, 96px); padding-bottom: clamp(52px, 6.1vw, 100px); border-bottom: 1px solid #d2d2d4; }
 .page-hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
@@ -582,8 +584,10 @@ a.card:hover h3 { color: var(--accent-deep); }
   .service-cells a:nth-child(n + 3) { border-top: 1px solid #c4c4c6; }
   .work-track { gap: 14px; }
   .work-next { width: 52px; height: 52px; top: 218px; right: 20px; }
-  .client-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; padding: 28px 0 !important; }
-  .client-logos img { height: 44px; }
+  .client-logos { display: flex; gap: 40px; margin-right: calc(var(--side-end) * -1) !important; padding: 28px 0 !important; overflow-x: auto; scrollbar-width: none; }
+  .client-logos::-webkit-scrollbar { display: none; }
+  .client-logos li { flex: 0 0 124px; }
+  .client-logos img { height: 52px; }
   .reviews { display: flex; flex-direction: column; }
   .reviews-intro { display: contents; }
   .reviews-list { grid-template-columns: minmax(0, 1fr); padding-top: 30px; }

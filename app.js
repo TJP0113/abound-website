@@ -155,6 +155,48 @@ document.querySelectorAll('[data-scroller]').forEach(root => {
   update();
 });
 
+// Phones: client logos drift sideways in a seamless loop and can be swiped by hand.
+document.querySelectorAll('.client-logos').forEach(track => {
+  const phone = window.matchMedia('(max-width: 700px)');
+  const originals = [...track.children];
+  let frame = 0, last = 0, position = 0, holdUntil = 0, visible = false;
+  const addCopies = () => {
+    if (track.children.length > originals.length) return;
+    originals.forEach(item => {
+      const copy = item.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelector('img').alt = '';
+      track.append(copy);
+    });
+  };
+  const step = now => {
+    const elapsed = Math.min(now - last, 50);
+    last = now;
+    const loop = track.children[originals.length].offsetLeft - originals[0].offsetLeft;
+    // A swipe or its momentum moved the row: follow it, then resume after a rest.
+    if (Math.abs(track.scrollLeft - position) > 2) { position = track.scrollLeft; holdUntil = Math.max(holdUntil, now + 1500); }
+    if (now > holdUntil) {
+      position += elapsed * .035;
+      if (position >= loop) position -= loop;
+      track.scrollLeft = position;
+    }
+    frame = requestAnimationFrame(step);
+  };
+  const update = () => {
+    cancelAnimationFrame(frame);
+    if (!phone.matches || motionPreference.matches || !visible) return;
+    addCopies();
+    position = track.scrollLeft;
+    last = performance.now();
+    frame = requestAnimationFrame(step);
+  };
+  track.addEventListener('touchstart', () => { holdUntil = Infinity; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(name => track.addEventListener(name, () => { holdUntil = performance.now() + 2500; }, { passive: true }));
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(track);
+  phone.addEventListener('change', update);
+  motionPreference.addEventListener('change', update);
+});
+
 // About page: each topic brings up its own picture.
 document.querySelectorAll('[data-connect]').forEach(root => {
   const items = [...root.querySelectorAll('li')];
