@@ -651,7 +651,7 @@ a.card:hover h3 { color: var(--accent-deep); }
 
 /* Looks like plain text on purpose: it opens the logo in full screen. */
 .show-trigger { min-height: 44px; margin: -14px 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: default; }
-.show { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--grey); cursor: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.show { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #fff; cursor: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .show:focus { outline: none; }
 .show.has-hint { cursor: pointer; }
 .show img { width: min(44vw, 120vh); height: auto; }
