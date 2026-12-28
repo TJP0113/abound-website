@@ -2,7 +2,7 @@ import { portfolioProjects, portfolioFilters, matchesPortfolioCategory } from '.
 import { getFeaturedReviews, googleReviewProfile } from './src/data/google-reviews.js';
 import { imageMap, imagePath, serviceImageKeys, imageAlt, imageFocus } from './src/data/image-map.js';
 import { responsiveImage } from './images.js';
-import { renderServiceOverview } from './service-overviews.js';
+import { renderServiceOverview, serviceClosing } from './service-overviews.js';
 
 const projects = portfolioProjects.map(project => ({
   ...project,
@@ -168,8 +168,8 @@ function pageHero(label, heading, en, cn, extra = '', after = '') {
   return `<section class="sec grey page-hero"><div class="page-hero-grid">${title(label, heading, { tag: 'h1' })}<div class="page-hero-copy"><p>${en}</p><p lang="zh-Hans">${cn}</p>${extra}</div></div>${after}</section>`;
 }
 
-function closing() {
-  return `<section class="sec grey closing"><div class="title"><h2>Let’s make your<br /><b>brand add up</b></h2><p class="closing-zh" lang="zh-Hans">让你的品牌更完整</p></div>${whatsapp}</section>`;
+function closing([heading, headingZh] = ['Let’s make your<br /><b>brand add up</b>', '让你的品牌更完整']) {
+  return `<section class="sec grey closing"><div class="title"><h2>${heading}</h2><p class="closing-zh" lang="zh-Hans">${headingZh}</p></div>${whatsapp}</section>`;
 }
 
 const projectMeta = project => `<span>${project.categoryLabel} <span lang="zh-Hans">${project.categories.map(key => categoryZh[key]).join('、')}</span></span>${project.sample ? '<span>Sample image <span lang="zh-Hans">示范图片</span></span>' : ''}`;
@@ -281,7 +281,7 @@ function about() {
 
 function serviceDetailPage(service) {
   const project = projects.find(item => !item.sample && item.services.includes(`/services/${service.slug}`));
-  return `${nav()}<main id="top" tabindex="-1">${renderServiceOverview(service, { pageHero, photo, title, titleRow, section, columns, columnSizes, whatsapp, textLink, zh, project })}${closing()}</main>${footer()}`;
+  return `${nav()}<main id="top" tabindex="-1">${renderServiceOverview(service, { pageHero, photo, title, titleRow, section, columns, columnSizes, whatsapp, textLink, zh, project })}${closing(serviceClosing(service.slug))}</main>${footer()}`;
 }
 
 function servicesPage() {
