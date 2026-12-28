@@ -176,7 +176,7 @@ function projectCard(project, index = 0, aboveFold = false) {
     <a class="project-card project-card-${index + 1}" href="${href}" data-categories="${project.categories.join(' ')}">
       <div class="project-image">${responsiveImage(project.image, project.alt, { sizes: cardImageSizes, loading: aboveFold && index < 2 ? 'eager' : 'lazy', priority: aboveFold && index === 0 ? 'high' : 'auto' })}</div>
       <div class="project-caption">
-        <div><h3>${project.title}</h3><p>${project.category} · <span lang="zh-Hans">${project.categories.map(key => categoryZh[key]).join('、')}</span></p></div>
+        <div><h3>${project.title}</h3><p>${project.category} · <span lang="zh-Hans">${project.categories.map(key => categoryZh[key]).join('、')}</span>${project.sample ? ' · Sample image <span lang="zh-Hans">示范图片</span>' : ''}</p></div>
         <span class="project-arrow" aria-label="View project">${arrow}</span>
       </div>
     </a>`;
@@ -395,7 +395,7 @@ function serviceTopic(service, topic, index) {
 }
 
 function serviceDetailPage(service) {
-  const project = projects.find(item => item.services.includes(`/services/${service.slug}`));
+  const project = projects.find(item => !item.sample && item.services.includes(`/services/${service.slug}`));
   return renderServiceOverview(service, { nav, footer, cta, responsiveImage, arrow, project });
 }
 
@@ -416,7 +416,7 @@ function servicesPage() {
 function portfolio() {
   return `
     ${nav()}<main id="top" tabindex="-1" class="inner-page">
-      ${pageIntro('OUR WORK · JOHOR BAHRU', 'Ideas, carried<br /><em class="brand-gradient">all the way through.</em>', 'Uniform, branding and merchandise work from our Johor Bahru studio.<span class="zh" lang="zh-Hans">来自新山工作室的制服、品牌与周边作品。</span>')}
+      ${pageIntro('OUR WORK · JOHOR BAHRU', 'Ideas, carried<br /><em class="brand-gradient">all the way through.</em>', 'Uniform work from our Johor Bahru studio, with sample images for branding and merchandise.<span class="zh" lang="zh-Hans">来自新山工作室的制服作品，品牌与周边暂用示范图片。</span>')}
       <section class="portfolio-page section-pad"><h2 class="visually-hidden">Selected projects</h2><div class="portfolio-filter" aria-label="Filter projects">
         ${portfolioFilters.map(({ key, label }) => `<button type="button" class="${key === 'all' ? 'is-selected' : ''}" data-filter="${key}" aria-pressed="${key === 'all'}">${label} <span lang="zh-Hans">${categoryZh[key]}</span></button>`).join('')}
       </div><div class="project-grid">${projects.map((project, index) => projectCard(project, index, true)).join('')}</div><p class="portfolio-empty" role="status" hidden>No projects in this category yet. <span lang="zh-Hans">此类别暂无作品。</span></p></section>
@@ -429,7 +429,7 @@ const serviceLinkLabel = href => `Our ${services.find(service => `/services/${se
 function projectPage(project) {
   return `
     ${nav()}<main id="top" tabindex="-1" class="case-page">
-      <section class="case-intro"><span class="eyebrow">${[project.category, project.client, project.year, project.location].filter(Boolean).join(' · ')}</span><h1>${project.title}<em>.</em></h1><p>${project.detail}${project.descriptionZh ? `<span class="zh" lang="zh-Hans">${project.descriptionZh}</span>` : ''}</p></section>
+      <section class="case-intro"><span class="eyebrow">${[project.category, project.sample && 'SAMPLE IMAGE 示范图片', project.client, project.year, project.location].filter(Boolean).join(' · ')}</span><h1>${project.title}<em>.</em></h1><p>${project.detail}${project.descriptionZh ? `<span class="zh" lang="zh-Hans">${project.descriptionZh}</span>` : ''}</p></section>
       ${project.images.map((entry, index) => `<figure class="case-image">${responsiveImage(imagePath(entry), entry.alt || project.alt, { sizes: fullImageSizes, loading: index === 0 ? 'eager' : 'lazy', priority: index === 0 ? 'high' : 'auto' })}</figure>`).join('')}
       <section class="case-description section-pad"><span class="eyebrow">THE IDEA</span><div>${project.story ? `<h2>${project.story[0]}</h2><p class="zh zh-title" lang="zh-Hans">${project.story[1]}</p><p>${project.story[2]}<span class="zh" lang="zh-Hans">${project.story[3]}</span></p>` : `<h2>${project.title}</h2><p>${project.detail}</p>`}<p class="case-links">${project.services.map(href => `<a class="text-link" href="${href}">${serviceLinkLabel(href)} ${arrow}</a>`).join('')}<a class="text-link" href="/portfolio">Back to all work ${arrow}</a></p></div></section>
       <section class="next-project section-pad"><h2 class="section-label">Explore another project<span class="zh zh-title" lang="zh-Hans">浏览其他作品</span></h2><div class="project-grid">${projects.filter(item => item.slug !== project.slug).slice(0, 2).map((project, index) => projectCard(project, index)).join('')}</div></section>
