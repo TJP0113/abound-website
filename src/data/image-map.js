@@ -7,6 +7,32 @@ const slot = (page, section, filename, currentSrc, purpose, profile = 'service')
   profile,
 });
 const visual = name => `/visuals/${name}.jpg`;
+const teamPhoto = '/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp';
+const chestPhoto = teamPhoto.replace('cover', 'detail-02');
+
+// Alt text and focus point describe the picture itself, keyed by its file.
+export const imageAlt = {
+  '/visuals/cover.jpg': 'Red Abound Creation banner with a fine line pattern',
+  '/visuals/poster.jpg': 'Red Abound Creation poster with brand materials photographed from above',
+  '/visuals/business-card.jpg': 'Gloved hand holding a red Abound Creation business card',
+  '/visuals/uniform.jpg': 'Row of black shirts on hangers',
+  '/visuals/posting-02.jpg': 'Pink and teal colour swatch cards printed with CMYK and HEX values',
+  '/visuals/posting-03.jpg': 'Canvas tote bag and small branded goods in a shop display',
+  '/visuals/tee.jpg': 'Back of a black T-shirt with an Abound Creation print',
+  [teamPhoto]: 'Three people in black STICKJOBS polo uniforms with yellow branding, seen from the front and back',
+  [chestPhoto]: 'Yellow logo on the chest of a black polo shirt',
+};
+export const imageFocus = {
+  '/visuals/cover.jpg': '0% 50%',
+  '/visuals/poster.jpg': '50% 4%',
+  '/visuals/business-card.jpg': '50% 15%',
+  '/visuals/uniform.jpg': '50% 60%',
+  '/visuals/posting-02.jpg': '50% 40%',
+  '/visuals/posting-03.jpg': '50% 45%',
+  '/visuals/tee.jpg': '50% 40%',
+  [teamPhoto]: '50% 24%',
+};
+
 const serviceSlot = (folder, section, filename, source, purpose, profile) =>
   slot(`services/${folder}`, section, filename, visual(source), purpose, profile);
 
@@ -27,22 +53,24 @@ export const imageProfiles = {
 
 export const imageMap = {
   home: {
-    heroes: [
-      slot('home', 'Hero slide 01', 'home-hero-01.webp', visual('cover'), 'Brand identity banner', 'banner'),
-      slot('home', 'Hero slide 02', 'home-hero-02.webp', visual('uniform'), 'Uniform banner', 'banner'),
-      slot('home', 'Hero slide 03', 'home-hero-03.webp', visual('posting-03'), 'Merchandise banner', 'banner'),
-    ],
-    texture: slot('home', 'About Us statement + Closing CTA', 'home-atmosphere-lines.svg', '/visuals/atmosphere-lines.svg', 'Shared light geometric texture', 'texture'),
+    hero: slot('home', 'Hero', 'home-hero-01.webp', teamPhoto, 'Team wearing finished uniforms', 'banner'),
+    services: slot('home', 'What we do', 'home-services-01.webp', visual('tee'), 'Finished garment', 'service'),
   },
   about: {
-    heroOverlay: slot('about', 'Hero background', 'about-hero-overlay-01.webp', '/optimized/visuals/business-card-768.webp', 'Temporary grayscale brand photograph', 'overlay'),
-    belief: slot('about', 'Our Belief', 'about-belief-01.webp', visual('poster'), 'Supporting brand visual', 'belief'),
+    hero: slot('about', 'Hero', 'about-hero-01.webp', teamPhoto, 'Team wearing finished uniforms', 'banner'),
+    belief: slot('about', 'Consistency', 'about-belief-01.webp', visual('business-card'), 'Supporting brand visual', 'belief'),
+    connect: {
+      identity: slot('about', 'What we connect', 'about-connect-identity-01.webp', visual('business-card'), 'Identity', 'gallery'),
+      apparel: slot('about', 'What we connect', 'about-connect-apparel-01.webp', chestPhoto, 'Apparel', 'gallery'),
+      physical: slot('about', 'What we connect', 'about-connect-physical-01.webp', visual('posting-03'), 'Physical', 'gallery'),
+      content: slot('about', 'What we connect', 'about-connect-content-01.webp', visual('poster'), 'Content', 'gallery'),
+    },
   },
   // Contact uses a live Google Maps iframe, not an image slot.
   contact: {},
   services: {
     branding: {
-      hero: serviceSlot('branding', 'Intro', 'branding-hero-01.webp', 'cover', 'Service introduction'),
+      hero: serviceSlot('branding', 'Intro', 'branding-hero-01.webp', 'business-card', 'Service introduction'),
       gallery: [
         serviceSlot('branding', 'Brand Identity & Applications', 'branding-identity-01.webp', 'poster', 'Logo, colour and typography', 'gallery'),
         serviceSlot('branding', 'Brand Identity & Applications', 'branding-application-print-01.webp', 'business-card', 'Packaging and printed materials', 'gallery'),
@@ -50,24 +78,24 @@ export const imageMap = {
       ],
     },
     uniform: {
-      hero: serviceSlot('uniform', 'Intro', 'uniform-hero-01.webp', 'uniform', 'Service introduction'),
+      hero: slot('services/uniform', 'Intro', 'uniform-hero-01.webp', teamPhoto, 'Service introduction'),
       categories: [
-        serviceSlot('uniform', 'Uniform Types', 'uniform-type-corporate-01.webp', 'uniform', 'Corporate and workwear', 'gallery'),
-        serviceSlot('uniform', 'Uniform Types', 'uniform-type-everyday-event-01.webp', 'uniform', 'Everyday and events', 'gallery'),
+        slot('services/uniform', 'Uniform Types', 'uniform-type-corporate-01.webp', teamPhoto, 'Corporate and workwear', 'gallery'),
+        serviceSlot('uniform', 'Uniform Types', 'uniform-type-everyday-event-01.webp', 'tee', 'Everyday and events', 'gallery'),
         serviceSlot('uniform', 'Uniform Types', 'uniform-type-sport-01.webp', 'uniform', 'Sport and teamwear', 'gallery'),
       ],
     },
     merchandise: {
       hero: serviceSlot('merchandise', 'Intro', 'merchandise-hero-01.webp', 'posting-03', 'Service introduction'),
       categories: [
-        serviceSlot('merchandise', 'Product Categories', 'merchandise-category-apparel-bags-01.webp', 'poster', 'Apparel and bags', 'gallery'),
-        serviceSlot('merchandise', 'Product Categories', 'merchandise-category-drinkware-01.webp', 'business-card', 'Drinkware and lifestyle', 'gallery'),
+        serviceSlot('merchandise', 'Product Categories', 'merchandise-category-apparel-bags-01.webp', 'tee', 'Apparel and bags', 'gallery'),
+        { ...serviceSlot('merchandise', 'Product Categories', 'merchandise-category-drinkware-01.webp', 'poster', 'Drinkware and lifestyle', 'gallery'), focus: '50% 100%' },
         serviceSlot('merchandise', 'Product Categories', 'merchandise-category-office-event-01.webp', 'posting-03', 'Office and event essentials', 'gallery'),
       ],
       customization: serviceSlot('merchandise', 'Customization Options', 'merchandise-customization-01.webp', 'posting-03', 'Branding and packaging possibilities', 'gallery'),
     },
     marketing: {
-      hero: serviceSlot('marketing', 'Intro', 'marketing-hero-01.webp', 'business-card', 'Service introduction'),
+      hero: serviceSlot('marketing', 'Intro', 'marketing-hero-01.webp', 'cover', 'Service introduction'),
     },
     'graphic-design': {
       hero: serviceSlot('graphic-design', 'Intro', 'graphic-design-hero-01.webp', 'posting-02', 'Service introduction'),
@@ -78,8 +106,8 @@ export const imageMap = {
       ],
     },
     photography: {
-      hero: serviceSlot('photography', 'Intro', 'photography-hero-01.webp', 'poster', 'Service introduction'),
-      types: serviceSlot('photography', 'Photography Types', 'photography-types-01.webp', 'cover', 'Brand, product, people and event photography', 'gallery'),
+      hero: serviceSlot('photography', 'Intro', 'photography-hero-01.webp', 'tee', 'Service introduction'),
+      types: { ...serviceSlot('photography', 'Photography Types', 'photography-types-01.webp', 'poster', 'Brand, product, people and event photography', 'gallery'), focus: '50% 100%' },
       gallery: ['poster', 'business-card', 'posting-03'].map((source, index) =>
         serviceSlot('photography', 'Visual Gallery', `photography-gallery-0${index + 1}.webp`, source, `Gallery visual ${index + 1}`, index === 0 ? 'photoWide' : 'gallery')),
     },

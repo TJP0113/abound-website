@@ -62,67 +62,45 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 - Texture is enabled on Home statement/CTA only; photo overlay on About Hero only.
   All service backgrounds remain clean.
 
-## Slot inventory (44 independent asset entries)
+## Slot inventory (48 independent asset entries)
 
-### home — Hero slide 01 — home-hero-01.webp
+### home — Hero — home-hero-01.webp
 
 - Target: `/images/home/home-hero-01.webp`
-- Current source: `/visuals/cover.jpg` (live source; target path reserved)
-- Purpose: Brand identity banner
+- Current source: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp` (live source; target path reserved)
+- Purpose: Team wearing finished uniforms
 - Recommended ratio: 2:1 recommended; current desktop container 2.35:1, mobile 4:5
 - Recommended dimensions: 2400 × 1200
 - Fit / crop: Desktop cover; mobile first slide contain, others cover; Desktop positions: slide 01 center, 02 center 32%, 03 center 30%; ≤700px center top. Keep focal content central.
 - Grayscale / multiply / opacity: Existing dark shade; full colour
 - Desktop / mobile: Full-width slideshow; first slide eager/high priority, others lazy. First mobile slide allows letterboxing.
 
-### home — Hero slide 02 — home-hero-02.webp
+### home — What we do — home-services-01.webp
 
-- Target: `/images/home/home-hero-02.webp`
-- Current source: `/visuals/uniform.jpg` (live source; target path reserved)
-- Purpose: Uniform banner
+- Target: `/images/home/home-services-01.webp`
+- Current source: `/visuals/tee.jpg` (live source; target path reserved)
+- Purpose: Finished garment
+- Recommended ratio: 4:3 recommended; desktop container is height-led
+- Recommended dimensions: 1600 × 1200
+- Fit / crop: contain; No intentional crop; cream letterboxing allowed.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Desktop 70vh, max 720px; ≤900px stacked 4:3, max-height 560px.
+
+### about — Hero — about-hero-01.webp
+
+- Target: `/images/about/about-hero-01.webp`
+- Current source: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp` (live source; target path reserved)
+- Purpose: Team wearing finished uniforms
 - Recommended ratio: 2:1 recommended; current desktop container 2.35:1, mobile 4:5
 - Recommended dimensions: 2400 × 1200
 - Fit / crop: Desktop cover; mobile first slide contain, others cover; Desktop positions: slide 01 center, 02 center 32%, 03 center 30%; ≤700px center top. Keep focal content central.
 - Grayscale / multiply / opacity: Existing dark shade; full colour
 - Desktop / mobile: Full-width slideshow; first slide eager/high priority, others lazy. First mobile slide allows letterboxing.
 
-### home — Hero slide 03 — home-hero-03.webp
-
-- Target: `/images/home/home-hero-03.webp`
-- Current source: `/visuals/posting-03.jpg` (live source; target path reserved)
-- Purpose: Merchandise banner
-- Recommended ratio: 2:1 recommended; current desktop container 2.35:1, mobile 4:5
-- Recommended dimensions: 2400 × 1200
-- Fit / crop: Desktop cover; mobile first slide contain, others cover; Desktop positions: slide 01 center, 02 center 32%, 03 center 30%; ≤700px center top. Keep focal content central.
-- Grayscale / multiply / opacity: Existing dark shade; full colour
-- Desktop / mobile: Full-width slideshow; first slide eager/high priority, others lazy. First mobile slide allows letterboxing.
-
-### home — About Us statement + Closing CTA — home-atmosphere-lines.svg
-
-- Target: `/images/home/home-atmosphere-lines.svg`
-- Current source: `/visuals/atmosphere-lines.svg` (live source; target path reserved)
-- Purpose: Shared light geometric texture
-- Recommended ratio: 1:1 vector tile
-- Recommended dimensions: 640 × 640 SVG viewBox
-- Fit / crop: background-size: 640px; 480px tablet; 360px mobile; Edge-faded, non-repeating abstract linework.
-- Grayscale / multiply / opacity: Opacity 5.5% desktop / 3.5% tablet / 2.5% mobile
-- Desktop / mobile: Home introduction left and Home CTA right only; shared decorative asset.
-
-### about — Hero background — about-hero-overlay-01.webp
-
-- Target: `/images/about/about-hero-overlay-01.webp`
-- Current source: `/optimized/visuals/business-card-768.webp` (live source; target path reserved)
-- Purpose: Temporary grayscale brand photograph
-- Recommended ratio: 3:4 recommended
-- Recommended dimensions: 1200 × 1600
-- Fit / crop: background-size: cover; Centered, right-side region fades toward text.
-- Grayscale / multiply / opacity: grayscale(1), multiply, opacity 8% desktop / 6% tablet / 4% mobile
-- Desktop / mobile: Decorative pseudo-element; no alt text; currently uses an existing 768px optimized WebP.
-
-### about — Our Belief — about-belief-01.webp
+### about — Consistency — about-belief-01.webp
 
 - Target: `/images/about/about-belief-01.webp`
-- Current source: `/visuals/poster.jpg` (live source; target path reserved)
+- Current source: `/visuals/business-card.jpg` (live source; target path reserved)
 - Purpose: Supporting brand visual
 - Recommended ratio: Natural image ratio; 4:5 recommended
 - Recommended dimensions: 1600 × 2000
@@ -130,10 +108,54 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 - Grayscale / multiply / opacity: Full colour
 - Desktop / mobile: Split on desktop, stacked ≤900px; selected mouse parallax max 6px, disabled for touch/reduced motion.
 
+### about — What we connect — about-connect-identity-01.webp
+
+- Target: `/images/about/about-connect-identity-01.webp`
+- Current source: `/visuals/business-card.jpg` (live source; target path reserved)
+- Purpose: Identity
+- Recommended ratio: 4:3
+- Recommended dimensions: 1600 × 1200
+- Fit / crop: contain; No intentional crop; preserve complete artwork.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Desktop modular columns; mobile single column; lazy loading.
+
+### about — What we connect — about-connect-apparel-01.webp
+
+- Target: `/images/about/about-connect-apparel-01.webp`
+- Current source: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02.webp` (live source; target path reserved)
+- Purpose: Apparel
+- Recommended ratio: 4:3
+- Recommended dimensions: 1600 × 1200
+- Fit / crop: contain; No intentional crop; preserve complete artwork.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Desktop modular columns; mobile single column; lazy loading.
+
+### about — What we connect — about-connect-physical-01.webp
+
+- Target: `/images/about/about-connect-physical-01.webp`
+- Current source: `/visuals/posting-03.jpg` (live source; target path reserved)
+- Purpose: Physical
+- Recommended ratio: 4:3
+- Recommended dimensions: 1600 × 1200
+- Fit / crop: contain; No intentional crop; preserve complete artwork.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Desktop modular columns; mobile single column; lazy loading.
+
+### about — What we connect — about-connect-content-01.webp
+
+- Target: `/images/about/about-connect-content-01.webp`
+- Current source: `/visuals/poster.jpg` (live source; target path reserved)
+- Purpose: Content
+- Recommended ratio: 4:3
+- Recommended dimensions: 1600 × 1200
+- Fit / crop: contain; No intentional crop; preserve complete artwork.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Desktop modular columns; mobile single column; lazy loading.
+
 ### services/branding — Intro — branding-hero-01.webp
 
 - Target: `/images/services/branding/branding-hero-01.webp`
-- Current source: `/visuals/cover.jpg` (live source; target path reserved)
+- Current source: `/visuals/business-card.jpg` (live source; target path reserved)
 - Purpose: Service introduction
 - Recommended ratio: 4:3 recommended; desktop container is height-led
 - Recommended dimensions: 1600 × 1200
@@ -177,7 +199,7 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 ### services/uniform — Intro — uniform-hero-01.webp
 
 - Target: `/images/services/uniform/uniform-hero-01.webp`
-- Current source: `/visuals/uniform.jpg` (live source; target path reserved)
+- Current source: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp` (live source; target path reserved)
 - Purpose: Service introduction
 - Recommended ratio: 4:3 recommended; desktop container is height-led
 - Recommended dimensions: 1600 × 1200
@@ -188,7 +210,7 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 ### services/uniform — Uniform Types — uniform-type-corporate-01.webp
 
 - Target: `/images/services/uniform/uniform-type-corporate-01.webp`
-- Current source: `/visuals/uniform.jpg` (live source; target path reserved)
+- Current source: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp` (live source; target path reserved)
 - Purpose: Corporate and workwear
 - Recommended ratio: 4:3
 - Recommended dimensions: 1600 × 1200
@@ -199,7 +221,7 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 ### services/uniform — Uniform Types — uniform-type-everyday-event-01.webp
 
 - Target: `/images/services/uniform/uniform-type-everyday-event-01.webp`
-- Current source: `/visuals/uniform.jpg` (live source; target path reserved)
+- Current source: `/visuals/tee.jpg` (live source; target path reserved)
 - Purpose: Everyday and events
 - Recommended ratio: 4:3
 - Recommended dimensions: 1600 × 1200
@@ -232,7 +254,7 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 ### services/merchandise — Product Categories — merchandise-category-apparel-bags-01.webp
 
 - Target: `/images/services/merchandise/merchandise-category-apparel-bags-01.webp`
-- Current source: `/visuals/poster.jpg` (live source; target path reserved)
+- Current source: `/visuals/tee.jpg` (live source; target path reserved)
 - Purpose: Apparel and bags
 - Recommended ratio: 4:3
 - Recommended dimensions: 1600 × 1200
@@ -243,7 +265,7 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 ### services/merchandise — Product Categories — merchandise-category-drinkware-01.webp
 
 - Target: `/images/services/merchandise/merchandise-category-drinkware-01.webp`
-- Current source: `/visuals/business-card.jpg` (live source; target path reserved)
+- Current source: `/visuals/poster.jpg` (live source; target path reserved)
 - Purpose: Drinkware and lifestyle
 - Recommended ratio: 4:3
 - Recommended dimensions: 1600 × 1200
@@ -276,7 +298,7 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 ### services/marketing — Intro — marketing-hero-01.webp
 
 - Target: `/images/services/marketing/marketing-hero-01.webp`
-- Current source: `/visuals/business-card.jpg` (live source; target path reserved)
+- Current source: `/visuals/cover.jpg` (live source; target path reserved)
 - Purpose: Service introduction
 - Recommended ratio: 4:3 recommended; desktop container is height-led
 - Recommended dimensions: 1600 × 1200
@@ -331,7 +353,7 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 ### services/photography — Intro — photography-hero-01.webp
 
 - Target: `/images/services/photography/photography-hero-01.webp`
-- Current source: `/visuals/poster.jpg` (live source; target path reserved)
+- Current source: `/visuals/tee.jpg` (live source; target path reserved)
 - Purpose: Service introduction
 - Recommended ratio: 4:3 recommended; desktop container is height-led
 - Recommended dimensions: 1600 × 1200
@@ -342,7 +364,7 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 ### services/photography — Photography Types — photography-types-01.webp
 
 - Target: `/images/services/photography/photography-types-01.webp`
-- Current source: `/visuals/cover.jpg` (live source; target path reserved)
+- Current source: `/visuals/poster.jpg` (live source; target path reserved)
 - Purpose: Brand, product, people and event photography
 - Recommended ratio: 4:3
 - Recommended dimensions: 1600 × 1200
@@ -398,6 +420,28 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 
 - Target: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-01.webp`
 - Current source: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp` (live source; target path reserved)
+- Purpose: Project feature visual
+- Recommended ratio: Natural image ratio; 3:2 recommended for future photography
+- Recommended dimensions: 2400 × 1600
+- Fit / crop: cover; Top aligned; natural height capped at 900px. Tall assets can be clipped.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Full content-width visual; eager/high priority. Separate from thumbnail for future replacement.
+
+### portfolio/uniforms/professional-auto-detailing-shop — Project detail — professional-auto-detailing-shop-detail-02.webp
+
+- Target: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02.webp`
+- Current source: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02.webp` (approved file at target path)
+- Purpose: Project feature visual
+- Recommended ratio: Natural image ratio; 3:2 recommended for future photography
+- Recommended dimensions: 2400 × 1600
+- Fit / crop: cover; Top aligned; natural height capped at 900px. Tall assets can be clipped.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Full content-width visual; eager/high priority. Separate from thumbnail for future replacement.
+
+### portfolio/uniforms/professional-auto-detailing-shop — Project detail — professional-auto-detailing-shop-detail-03.webp
+
+- Target: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03.webp`
+- Current source: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03.webp` (approved file at target path)
 - Purpose: Project feature visual
 - Recommended ratio: Natural image ratio; 3:2 recommended for future photography
 - Recommended dimensions: 2400 × 1600

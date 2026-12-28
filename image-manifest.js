@@ -160,6 +160,34 @@ export const imageManifest = {
     ],
     "share": "/optimized/visuals/posting-03-share.jpg"
   },
+  "/visuals/tee.jpg": {
+    "width": 1800,
+    "height": 1356,
+    "default": "/optimized/visuals/tee-1200.webp",
+    "variants": [
+      {
+        "src": "/optimized/visuals/tee-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/optimized/visuals/tee-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/optimized/visuals/tee-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/optimized/visuals/tee-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "/optimized/visuals/tee-1800.webp",
+        "width": 1800
+      }
+    ],
+    "share": "/optimized/visuals/tee-share.jpg"
+  },
   "/visuals/uniform.jpg": {
     "width": 4500,
     "height": 5625,
@@ -371,5 +399,27 @@ export const imageManifest = {
       }
     ],
     "share": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover-share.jpg"
+  },
+  "/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02.webp": {
+    "width": 327,
+    "height": 264,
+    "default": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02-327.webp",
+    "variants": [
+      {
+        "src": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02-327.webp",
+        "width": 327
+      }
+    ]
+  },
+  "/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03.webp": {
+    "width": 410,
+    "height": 330,
+    "default": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03-410.webp",
+    "variants": [
+      {
+        "src": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03-410.webp",
+        "width": 410
+      }
+    ]
   }
 };

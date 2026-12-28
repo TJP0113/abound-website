@@ -1,63 +1,55 @@
-// Lightweight enhancement: the first review is readable without JavaScript.
+// Phones show one review at a time and move on every 3 seconds; wider screens show two.
+// Controls appear only when there are more reviews than fit.
 export function initReviewCarousel(root, motionPreference) {
   const slides = [...root.querySelectorAll('[data-review-slide]')];
-  if (!slides.length) return;
-  const area = root.closest('.home-reviews') || root;
+  if (slides.length < 2) return;
   const controls = root.querySelector('[data-review-controls]');
-  const counter = root.querySelector('[data-review-counter]');
+  const pause = root.querySelector('[data-review-pause]');
   const status = root.querySelector('[data-review-status]');
+  const wide = window.matchMedia('(min-width: 701px)');
   let index = 0;
   let timer;
+  let paused = false;
   let hovered = false;
   let focused = false;
 
-  root.querySelectorAll('.home-review-avatar img').forEach(img => {
-    const update = () => {
-      const loaded = img.complete && img.naturalWidth > 0;
-      img.hidden = !loaded;
-      img.parentElement.classList.toggle('is-loaded', loaded);
-    };
-    img.addEventListener('load', update);
-    img.addEventListener('error', update);
-    if (img.complete) update();
-  });
-
-  // Only enable overlapping, height-stable slides when more than one exists.
-  if (slides.length < 2) return;
-  controls.hidden = false;
-  root.classList.add('review-carousel-ready');
+  const perView = () => wide.matches ? 2 : 1;
   const schedule = () => {
     window.clearTimeout(timer);
-    if (!hovered && !focused && !document.hidden && !motionPreference.matches) {
+    pause.hidden = motionPreference.matches;
+    if (slides.length > perView() && !paused && !hovered && !focused && !document.hidden && !motionPreference.matches) {
       timer = window.setTimeout(() => show(index + 1), 3000);
     }
   };
   const show = (next, manual = false) => {
     index = (next + slides.length) % slides.length;
+    controls.hidden = slides.length <= perView();
     slides.forEach((slide, i) => {
-      const active = i === index;
+      const position = (i - index + slides.length) % slides.length;
+      const active = position < perView();
+      slide.style.gridColumn = active ? position + 1 : 1;
       slide.classList.toggle('is-active', active);
-      slide.inert = !active;
       slide.setAttribute('aria-hidden', String(!active));
-      slide.hidden = false;
     });
-    counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     if (manual) status.textContent = `Review ${index + 1} of ${slides.length}`;
     schedule();
   };
   root.querySelector('[data-review-previous]').addEventListener('click', () => show(index - 1, true));
   root.querySelector('[data-review-next]').addEventListener('click', () => show(index + 1, true));
-  root.addEventListener('keydown', event => {
-    if (!controls.contains(event.target)) return;
-    if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    show(index + (event.key === 'ArrowLeft' ? -1 : 1), true);
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.setAttribute('aria-pressed', String(paused));
+    pause.setAttribute('aria-label', paused ? 'Play reviews' : 'Pause reviews');
+    schedule();
   });
-  area.addEventListener('mouseenter', () => { hovered = true; schedule(); });
-  area.addEventListener('mouseleave', () => { hovered = false; schedule(); });
-  area.addEventListener('focusin', event => { focused = event.target.matches(':focus-visible'); schedule(); });
-  area.addEventListener('focusout', event => { focused = area.contains(event.relatedTarget); schedule(); });
+  // Touch leaves no "mouseleave", so only a real mouse pauses on hover.
+  root.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
+  root.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+  root.addEventListener('focusin', event => { focused = event.target.matches(':focus-visible'); schedule(); });
+  root.addEventListener('focusout', event => { focused = root.contains(event.relatedTarget) && focused; schedule(); });
   document.addEventListener('visibilitychange', schedule);
   motionPreference.addEventListener('change', schedule);
+  wide.addEventListener('change', () => show(0));
+  root.classList.add('is-ready');
   show(0);
 }

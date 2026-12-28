@@ -111,156 +111,71 @@ document.addEventListener('keydown', event => {
   menuToggle.focus();
 });
 // Leaving the mobile layout must not keep the page locked.
-window.matchMedia('(max-width: 680px)').addEventListener('change', event => {
+window.matchMedia('(max-width: 700px)').addEventListener('change', event => {
   if (!event.matches) setMenu(false);
 });
 
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('.specular-cta').forEach(button => {
-    button.addEventListener('pointermove', event => {
-      const bounds = button.getBoundingClientRect();
-      button.style.setProperty('--specular-x', `${event.clientX - bounds.left}px`);
-      button.style.setProperty('--specular-y', `${event.clientY - bounds.top}px`);
-    }, { passive: true });
-  });
-}
-
-const bannerElements = [...document.querySelectorAll('[data-banner-slide]')];
-const bannerDots = [...document.querySelectorAll('[data-banner-dot]')];
-const bannerCurrent = document.querySelector('[data-banner-current]');
-const bannerPause = document.querySelector('[data-banner-pause]');
-const bannerNext = document.querySelector('[data-banner-next]');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-if (bannerElements.length > 1) {
-  let activeBanner = 0;
-  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let bannerTimer;
-  if (paused && bannerPause) {
-    bannerPause.textContent = 'PLAY';
-    bannerPause.setAttribute('aria-label', 'Resume slideshow');
-    bannerPause.setAttribute('aria-pressed', 'true');
-  }
-
-  const showBanner = index => {
-    activeBanner = (index + bannerElements.length) % bannerElements.length;
-    bannerElements.forEach((slide, slideIndex) => {
-      const active = slideIndex === activeBanner;
-      slide.classList.toggle('is-active', active);
-      slide.setAttribute('aria-hidden', String(!active));
-      slide.inert = !active;
-    });
-    bannerDots.forEach((dot, dotIndex) => {
-      const active = dotIndex === activeBanner;
-      dot.classList.toggle('is-active', active);
-      dot.setAttribute('aria-pressed', String(active));
-    });
-    if (bannerCurrent) bannerCurrent.textContent = String(activeBanner + 1).padStart(2, '0');
-  };
-
-  const startBannerTimer = () => {
-    window.clearInterval(bannerTimer);
-    if (!paused && !document.hidden) bannerTimer = window.setInterval(() => showBanner(activeBanner + 1), 5000);
-  };
-
-  bannerDots.forEach(dot => dot.addEventListener('click', () => {
-    showBanner(Number(dot.dataset.bannerDot));
-    startBannerTimer();
-  }));
-  bannerNext?.addEventListener('click', () => {
-    showBanner(activeBanner + 1);
-    startBannerTimer();
-  });
-  bannerPause?.addEventListener('click', () => {
-    paused = !paused;
-    bannerPause.setAttribute('aria-pressed', String(paused));
-    bannerPause.setAttribute('aria-label', paused ? 'Resume slideshow' : 'Pause slideshow');
-    bannerPause.textContent = paused ? 'PLAY' : 'PAUSE';
-    startBannerTimer();
-  });
-  document.addEventListener('visibilitychange', startBannerTimer);
-  motionPreference.addEventListener('change', event => {
-    paused = event.matches;
-    bannerPause.setAttribute('aria-pressed', String(paused));
-    bannerPause.setAttribute('aria-label', paused ? 'Resume slideshow' : 'Pause slideshow');
-    bannerPause.textContent = paused ? 'PLAY' : 'PAUSE';
-    startBannerTimer();
-  });
-  bannerElements[0].inert = false;
-  startBannerTimer();
-}
-
-document.querySelectorAll('.portfolio-filter button').forEach(button => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    document.querySelectorAll('.portfolio-filter button').forEach(item => {
-      const selected = item === button;
-      item.classList.toggle('is-selected', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-    document.querySelectorAll('.portfolio-page .project-card').forEach(card => {
-      card.hidden = !matchesPortfolioCategory({ categories: card.dataset.categories.split(' ') }, filter);
-    });
-    const empty = document.querySelector('.portfolio-empty');
-    if (empty) empty.hidden = !!document.querySelector('.portfolio-page .project-card:not([hidden])');
-  });
-});
-
 // Split the page title into lines for its single load entrance (CSS only).
-const editorialHeadings = '.hero-overlay h1, .about-hero h1, .service-intro h1'
-  + (document.querySelector('.portfolio-page, .services-page') ? ', .page-intro h1' : '');
-document.querySelectorAll(editorialHeadings).forEach(heading => {
+document.querySelectorAll('main h1').forEach(heading => {
   heading.innerHTML = heading.innerHTML.split(/<br\s*\/?\s*>/i).map((line, index) =>
     `<span class="title-line"><span style="--line-delay:${index * 100}ms">${line}</span></span>`
   ).join('');
 });
+
+document.querySelectorAll('.filters button').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    document.querySelectorAll('.project').forEach(project => {
+      project.hidden = !matchesPortfolioCategory({ categories: project.dataset.categories.split(' ') }, button.dataset.filter);
+    });
+  });
+});
+
 document.querySelectorAll('[data-review-carousel]').forEach(root => initReviewCarousel(root, motionPreference));
-// One selected visual gets a small pointer response; touch and reduced motion stay static.
-const parallaxVisual = document.querySelector('.about-feature-image');
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-if (parallaxVisual) {
-  const image = parallaxVisual.querySelector('img');
-  let visible = false;
-  let frame = 0;
-  let x = 0;
-  let y = 0;
-  const reset = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    image.style.removeProperty('--pointer-x');
-    image.style.removeProperty('--pointer-y');
-    parallaxVisual.classList.remove('has-pointer-motion');
+
+// Featured work: one button moves the row on; swiping and keyboard focus scroll it natively.
+document.querySelectorAll('[data-scroller]').forEach(root => {
+  const track = root.querySelector('[data-scroller-track]');
+  const next = root.querySelector('[data-scroller-next]');
+  const max = () => track.scrollWidth - track.clientWidth;
+  const update = () => {
+    next.hidden = max() < 8;
+    const atEnd = track.scrollLeft > max() - 8;
+    next.classList.toggle('is-end', atEnd);
+    next.setAttribute('aria-label', atEnd ? 'Back to the first project' : 'Show more projects');
   };
-  if ('IntersectionObserver' in window) {
-    const visibility = new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
-      if (!visible) reset();
-    });
-    visibility.observe(parallaxVisual);
-  }
-  parallaxVisual.addEventListener('pointermove', event => {
-    if (!visible || !finePointer.matches || motionPreference.matches || event.pointerType !== 'mouse') return;
-    const bounds = parallaxVisual.getBoundingClientRect();
-    x = Math.max(-6, Math.min(6, ((event.clientX - bounds.left) / bounds.width - .5) * 12));
-    y = Math.max(-6, Math.min(6, ((event.clientY - bounds.top) / bounds.height - .5) * 12));
-    if (!frame) frame = requestAnimationFrame(() => {
-      parallaxVisual.classList.add('has-pointer-motion');
-      image.style.setProperty('--pointer-x', `${x}px`);
-      image.style.setProperty('--pointer-y', `${y}px`);
-      frame = 0;
-    });
-  }, { passive: true });
-  parallaxVisual.addEventListener('pointerleave', reset);
-  finePointer.addEventListener('change', reset);
-  motionPreference.addEventListener('change', reset);
-}
+  next.addEventListener('click', () => {
+    const step = track.firstElementChild.getBoundingClientRect().width;
+    track.scrollTo({ left: next.classList.contains('is-end') ? 0 : track.scrollLeft + step, behavior: motionPreference.matches ? 'auto' : 'smooth' });
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
+
+// About page: each topic brings up its own picture.
+document.querySelectorAll('[data-connect]').forEach(root => {
+  const items = [...root.querySelectorAll('li')];
+  const photos = [...root.querySelectorAll('img')];
+  const select = index => items.forEach((item, i) => {
+    item.classList.toggle('is-active', i === index);
+    item.querySelector('button').setAttribute('aria-pressed', String(i === index));
+    photos[i].classList.toggle('is-active', i === index);
+  });
+  items.forEach((item, index) => {
+    item.addEventListener('click', () => select(index));
+    item.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') select(index); });
+  });
+});
 
 // Keep native details semantics; animate measured answer height in both directions.
-document.querySelectorAll('.qa-list details').forEach(details => {
+document.querySelectorAll('.faq details').forEach(details => {
   const summary = details.querySelector('summary');
   const answer = details.querySelector('p');
   const panel = document.createElement('div');
-  panel.className = 'qa-answer';
+  panel.className = 'faq-answer';
   answer.before(panel);
   panel.append(answer);
   let animation;
@@ -297,5 +212,5 @@ if (mobileWhatsapp && 'IntersectionObserver' in window) {
     entries.forEach(entry => entry.isIntersecting ? onScreen.add(entry.target) : onScreen.delete(entry.target));
     mobileWhatsapp.classList.toggle('is-visible', onScreen.size === 0);
   });
-  document.querySelectorAll('main .button[href*="wa.me"], .site-footer').forEach(element => observer.observe(element));
+  document.querySelectorAll('main .btn[href*="wa.me"], .site-footer').forEach(element => observer.observe(element));
 }

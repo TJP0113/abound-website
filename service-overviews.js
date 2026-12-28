@@ -1,5 +1,4 @@
-import { imageMap, imagePath, serviceImageKeys } from './src/data/image-map.js';
-import { outlineIcon } from './icons.js';
+import { imageMap, imagePath, serviceImageKeys, imageAlt } from './src/data/image-map.js';
 // Concise bilingual service stories; imagery remains replaceable demo content.
 const stories = {
   branding: {
@@ -14,7 +13,7 @@ const stories = {
     intro: ['Corporate uniforms and T-shirt printing. Polos, T-shirts, shirts, aprons, jackets and jerseys, printed or embroidered with your logo.', '企业制服与 T 恤印刷。Polo 衫、T 恤、衬衫、围裙、外套与球衣，印刷或刺绣你的标志。'],
     sections: [
       ['Uniform Types', '制服类型', 'cards', 'Choose the garment that suits how your team works.', '按团队的工作方式选择合适的服装。', [['Corporate & Workwear', '企业与工作服', 'Corporate uniforms, shirts, polos and aprons.', '企业制服、衬衫、Polo 衫与围裙。'], ['Everyday & Events', '日常与活动', 'Everyday T-shirts, event wear and jackets.', '日常 T 恤、活动服与外套。'], ['Sport & Teamwear', '运动与团队', 'Jerseys, sportswear and team uniforms.', '球衣、运动服与团队服。']]],
-      ['Materials and Customisation', '面料与定制', 'materials', 'We help you choose the right feel, fit and finish.', '协助你选择合适的手感、版型与品牌制作方式。', [['Fabric', '面料', 'Cotton, blends and performance fabrics selected for comfort and use.', '根据舒适度与用途，选择棉、混纺或功能面料。'], ['Fit', '版型', 'Regular, relaxed or custom cuts for your team.', '为团队选择常规、宽松或定制裁剪。'], ['Logo Printing & Embroidery', '标志印刷与刺绣', 'A suitable branding method for your artwork and garments.', '根据图案与服装，搭配适合的品牌制作工艺。']]],
+      ['Materials and Customisation', '面料与定制', 'materials', 'We help you choose the right feel, fit and finish.', '协助你选择合适的手感、版型与品牌制作方式。', [['Fabric', '面料', 'Cotton, blends and performance fabrics selected for comfort and use.', '根据舒适度与用途，选择棉、混纺或功能面料。'], ['Fit', '版型', 'Regular, relaxed or custom cuts for your team.', '为团队选择常规、宽松或定制裁剪。'], ['Printing', '印刷', 'Screen print, DTF and sublimation, matched to your artwork and garment.', '丝印、DTF 与热升华，按图案与服装搭配。'], ['Embroidery', '刺绣', 'Embroidered logos and patches.', '标志刺绣与布章。']]],
       ['Our Process', '我们的流程', 'process', 'Three steps, from your first message to finished uniforms. Our studio is in Taman Johor Jaya, Johor Bahru.', '制服订制共三个步骤，从第一次沟通到成品。工作室位于新山 Taman Johor Jaya。', [['Brief & Select', '沟通需求与选款'], ['Design & Confirm', '确认设计、面料与尺码'], ['Produce & Deliver', '制作与交付']]],
     ],
   },
@@ -53,22 +52,12 @@ const stories = {
 
 // Page headings carry the words customers search for, in both languages.
 const headings = {
-  'branding': ['Branding and logo design in Johor Bahru (JB)', '新山品牌与标志设计'],
-  'uniform': ['Custom uniforms in Johor Bahru (JB)', '新山制服定制'],
-  'merchandise': ['Custom merchandise in Johor Bahru (JB)', '新山周边定制'],
-  'marketing-services': ['Social media and marketing in Johor Bahru (JB)', '新山社交媒体与营销'],
-  'graphic': ['Graphic design in Johor Bahru (JB)', '新山平面设计'],
-  'photo-videography': ['Photography and video in Johor Bahru (JB)', '新山摄影与影片'],
-};
-
-// Alt text describes the picture that is actually shown, keyed by its file.
-const imageAlt = {
-  '/visuals/cover.jpg': 'Red Abound Creation banner with a fine line pattern',
-  '/visuals/poster.jpg': 'Red Abound Creation poster with brand materials photographed from above',
-  '/visuals/business-card.jpg': 'Gloved hand holding a red Abound Creation business card',
-  '/visuals/uniform.jpg': 'Row of black shirts on hangers',
-  '/visuals/posting-02.jpg': 'Pink and teal colour swatch cards printed with CMYK and HEX values',
-  '/visuals/posting-03.jpg': 'Canvas tote bag and small branded goods in a shop display',
+  'branding': ['<b>Branding</b> and logo design in Johor Bahru (JB)', '新山品牌与标志设计'],
+  'uniform': ['Custom <b>uniforms</b> in Johor Bahru (JB)', '新山制服定制'],
+  'merchandise': ['Custom <b>merchandise</b> in Johor Bahru (JB)', '新山周边定制'],
+  'marketing-services': ['Social media and <b>marketing</b> in Johor Bahru (JB)', '新山社交媒体与营销'],
+  'graphic': ['<b>Graphic design</b> in Johor Bahru (JB)', '新山平面设计'],
+  'photo-videography': ['<b>Photography</b> and video in Johor Bahru (JB)', '新山摄影与影片'],
 };
 
 const professionalNotes = {
@@ -78,14 +67,6 @@ const professionalNotes = {
       ['Identity', '识别', 'Logo, colour and type create recognition.', '标识、色彩与字体建立辨识度。'],
       ['Application', '应用', 'The same look in print, on products and on screen.', '印刷、产品与屏幕上的形象一致。'],
       ['Guidelines', '规范', 'Clear usage rules help teams stay consistent.', '清晰使用规范帮助团队保持一致。'],
-    ],
-  },
-  uniform: {
-    expertise: [
-      ['Garment', '服装', 'Corporate, everyday and active teamwear.', '企业、日常与运动团队服装。'],
-      ['Fabric', '面料', 'Comfort and care matched to working conditions.', '根据工作环境考虑舒适度与护理。'],
-      ['Fit', '版型', 'Team sizing, movement and brand appearance.', '兼顾团队尺码、活动与品牌形象。'],
-      ['Printing', '加工', 'Screen print, DTF, sublimation, embroidery and patches.', '丝印、DTF、热升华、刺绣与布章。'],
     ],
   },
   merchandise: {
@@ -123,27 +104,29 @@ const professionalNotes = {
   },
 };
 
-export function renderServiceOverview(service, { nav, footer, cta, responsiveImage, arrow, project }) {
+// The last word of a section title carries the weight.
+const weighted = heading => heading.replace(/^(.*\s)?(\S+)$/, (_, start = '', last) => `${start}<b>${last}</b>`);
+
+export function renderServiceOverview(service, { pageHero, photo, title, titleRow, section, columns, columnSizes, whatsapp, textLink, zh, project }) {
   const story = stories[service.slug];
-  const bi = (en, zh) => `<span lang="en">${en}</span><span class="sc-zh" lang="zh-Hans">${zh}</span>`;
+  const [heading, headingZh] = headings[service.slug];
   const notes = professionalNotes[service.slug];
-  const expertise = `<aside class="sc-expertise" aria-labelledby="service-expertise"><p id="service-expertise" class="sc-expertise-title">Our expertise <span lang="zh-Hans">专业考量</span></p><dl>${notes.expertise.map(([en,zh,detail,cn])=>`<div><dt>${outlineIcon(en)}<span>${bi(en,zh)}</span></dt><dd>${bi(detail,cn)}</dd></div>`).join('')}</dl></aside>`;
   const slots = imageMap.services[serviceImageKeys[service.slug]];
   const assets = slots.categories || slots.gallery || [];
-  const image = (asset, caption, size = '(max-width: 700px) 90vw, 28vw') => `<figure class="sc-image">${responsiveImage(imagePath(asset), asset.alt || imageAlt[imagePath(asset)] || `${service.title} by Abound Creation`, { sizes: size })}${caption ? `<figcaption>${bi(...caption)}</figcaption>` : ''}</figure>`;
-  const sections = story.sections.map(([title,zh,layout,en,cn,items]) => {
-    const header = `<header class="sc-heading"><h2>${title}</h2><p class="sc-subtitle" lang="zh-Hans">${zh}</p><p>${bi(en,cn)}</p></header>`;
-    let content;
-    if (layout === 'cards') content = `<div class="sc-cards">${items.map((p,i)=>`<article>${image(assets[i])}<h3>${bi(p[0],p[1])}</h3>${p[2] ? `<p>${bi(p[2],p[3])}</p>` : ''}</article>`).join('')}</div>`;
-    else if (layout === 'gallery' || layout === 'photo-gallery') content = `<div class="sc-gallery">${assets.map((asset,i)=>image(asset,items[i],layout==='photo-gallery'?'(max-width: 700px) 90vw, 44vw':undefined)).join('')}</div>`;
-    else if (layout === 'feature') content = `<div class="sc-feature">${image(slots.customization,null,'(max-width: 900px) 90vw, 45vw')}<ul>${items.map(p=>`<li>${bi(...p)}</li>`).join('')}</ul></div>`;
-    else if (layout === 'process') content = `<ol class="sc-process">${items.map((p,i)=>`<li><span class="sc-number">0${i+1}</span><h3>${bi(...p)}</h3></li>`).join('')}</ol>`;
-    else if (layout === 'materials') content = `<div class="sc-materials">${items.map(p=>`<article><h3>${bi(p[0],p[1])}</h3><p>${bi(p[2],p[3])}</p></article>`).join('')}</div>`;
-    else if (layout === 'photo-types') content = `<div class="sc-photo-types">${image(slots.types,null,'(max-width: 900px) 90vw, 50vw')}<ul>${items.map(p=>`<li>${bi(...p)}</li>`).join('')}</ul></div>`;
-    else content = `<ul class="sc-items">${items.map(p=>`<li><h3>${bi(...p)}</h3></li>`).join('')}</ul>`;
-    const composition = layout === 'direction' || layout === 'list' ? ` sc-${layout}` : '';
-    return `<section class="sc-section sc-section--${layout}"><div class="page-container${composition}">${header}${content}</div></section>`;
-  }).join('');
-  const closing = cta().replace('<section class="closing-cta">', '<section class="closing-cta"><div class="page-container">').replace('</section>', '</div></section>');
-  return `${nav()}<main id="top" tabindex="-1" class="inner-page service-detail-page service-concise sc-page-${service.slug}"><section class="service-intro"><div class="page-container service-detail-split"><div class="service-detail-text"><h1>${headings[service.slug][0]}</h1><p class="sc-hero-zh" lang="zh-Hans">${headings[service.slug][1]}</p><p class="sc-hero-copy">${bi(...story.intro)}</p>${expertise}<a class="button button-dark" href="https://wa.me/60196609102" target="_blank" rel="noreferrer">WhatsApp us ${arrow}</a>${project ? `<a class="text-link sc-project-link" href="/portfolio/${project.slug}">See our ${project.categoryLabel.toLowerCase().replace(/s$/, '')} work ${arrow}</a>` : ''}</div><figure class="service-detail-image">${responsiveImage(imagePath(slots.hero),service.alt,{sizes:'(max-width: 900px) 90vw, 45vw',loading:'eager',priority:'high'})}</figure></div></section>${sections}${closing}</main>${footer()}`;
+  const picture = (asset, sizes) => photo(imagePath(asset), { ...(asset.focus && { focus: asset.focus }), sizes });
+  const cards = items => `<div class="cards">${assets.map((asset, index) => { const item = items[index]; return `<article class="card frame"><div class="card-image">${picture(asset, columnSizes(.31))}</div>${item ? `<h3>${item[0]}${zh(item[1])}</h3>${item[2] ? `<p>${item[2]}</p><p lang="zh-Hans">${item[3]}</p>` : ''}` : ''}</article>`; }).join('')}</div>`;
+  const split = (asset, items) => `<div class="split"><div class="split-photo">${picture(asset, columnSizes(.5))}</div>${columns(items)}</div>`;
+  const body = (layout, items) => {
+    if (['cards', 'gallery', 'photo-gallery'].includes(layout)) return cards(items);
+    if (layout === 'feature') return split(slots.customization, items);
+    if (layout === 'photo-types') return split(slots.types, items);
+    return columns(items, { ordered: layout === 'process' });
+  };
+  const sections = story.sections.map(([name, nameZh, layout, en, cn, items]) => ({ grey: layout === 'materials', html: titleRow(nameZh, weighted(name), en, cn) + body(layout, items) }));
+  if (notes) sections.splice(1, 0, { grey: true, html: title('专业考量', 'Our <b>expertise</b>') + columns(notes.expertise) });
+  const link = project ? textLink(`See our ${project.categoryLabel.toLowerCase().replace(/s$/, '')} work`, `/portfolio/${project.slug}`) : '';
+  return pageHero(headingZh, heading, ...story.intro, `<div class="hero-actions">${whatsapp}${link}</div>`)
+    + `<div class="wide-photo">${photo(imagePath(slots.hero), { alt: imageAlt[imagePath(slots.hero)], sizes: '100vw', loading: 'eager', priority: 'high' })}</div>`
+    // Neighbouring white sections share one gap instead of stacking two.
+    + sections.map(({ grey, html }, index) => section(html, grey ? 'grey' : index && !sections[index - 1].grey ? 'follows' : '')).join('');
 }

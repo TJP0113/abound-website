@@ -23,7 +23,7 @@ sources += sorted(source for source in (PUBLIC / "images").rglob("*")
 SHARE_SIZE = (1200, 630)
 SHARE_FOCUS = {"business-card": (0.5, 0.2), "cover": (1, 0.5), "poster": (0.5, 0),
                "posting-02": (0.5, 0.45), "posting-03": (0.5, 0.62), "uniform": (0.5, 0.6),
-               "professional-auto-detailing-shop-cover": (0.5, 0.04)}
+               "professional-auto-detailing-shop-cover": (0.5, 0.04), "tee": (0.5, 0.35)}
 manifest = {}
 for source in sources:
     relative = source.relative_to(PUBLIC)
@@ -58,7 +58,8 @@ for source in sources:
         entry = {"width": width, "height": height, "originalBytes": source.stat().st_size,
                  "originalSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                  "variants": variants, "default": default["src"]}
-        if not transparent:
+        # Small detail photos are never a page's link preview.
+        if not transparent and width >= SHARE_SIZE[0]:
             share = folder / f"{source.stem}-share.jpg"
             ImageOps.fit(image, SHARE_SIZE, Image.Resampling.LANCZOS,
                          centering=SHARE_FOCUS.get(source.stem, (0.5, 0.5))).save(

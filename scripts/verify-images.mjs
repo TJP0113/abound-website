@@ -45,7 +45,7 @@ for (const page of pages) {
     }
   }
   assert.equal(highPriority, page.path === '/contact' ? 0 : 1, page.path + ': only primary content image receives high priority');
-  for (const match of html.matchAll(/class="(?:project-image|service-topic-image scroll-rise)">(<img\b[^>]*>)/g)) {
+  for (const match of html.matchAll(/class="(?:project-image|card-image|split-photo|connect-photos|services-photo)">(<img\b[^>]*>)/g)) {
     if (!['/portfolio', '/services'].includes(page.path)) assert.ok(match[1].includes('loading="lazy"'), page.path + ': below-fold image is lazy');
   }
 }

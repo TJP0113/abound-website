@@ -27,7 +27,13 @@ export const portfolioProjects = [
     aliases: ['designed-to-wear'],
     categories: ['uniforms'], categoryLabel: 'Uniforms',
     cover: asset('uniforms', 'professional-auto-detailing-shop', 'cover', '/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp', 'STICKJOBS black polo uniforms with yellow branding, shown from the front and back'),
-    images: [asset('uniforms', 'professional-auto-detailing-shop', 'detail-01', '/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp', 'STICKJOBS black polo uniforms with yellow branding, shown from the front and back')],
+    // Up to three photos arrange themselves on the portfolio page; the first is the largest.
+    // detail-02 and detail-03 are temporary crops of the cover until the client's photos arrive.
+    images: [
+      asset('uniforms', 'professional-auto-detailing-shop', 'detail-01', '/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp', 'STICKJOBS black polo uniforms with yellow branding, shown from the front and back'),
+      asset('uniforms', 'professional-auto-detailing-shop', 'detail-02', '/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02.webp', 'Yellow STICKJOBS logo on the chest of a black polo'),
+      asset('uniforms', 'professional-auto-detailing-shop', 'detail-03', '/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03.webp', 'STICKJOBS lettering across the back of a black polo'),
+    ],
     services: ['/services/uniform'], client: 'STICKJOBS', location: 'Johor Bahru',
     description: 'Black polo uniforms with yellow STICKJOBS branding, for an auto detailing shop in Johor Bahru.',
     descriptionZh: '为新山汽车美容店 STICKJOBS 设计的黑色 Polo 制服，配黄色品牌标识。',

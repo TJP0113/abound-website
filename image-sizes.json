@@ -234,6 +234,47 @@
     "share": "/optimized/visuals/posting-03-share.jpg",
     "shareBytes": 261115
   },
+  "/visuals/tee.jpg": {
+    "width": 1800,
+    "height": 1356,
+    "originalBytes": 266387,
+    "originalSha256": "6637eb9b823f6715375bff9b7f156105a70077378681ec5a4dae3fd6833ce88b",
+    "variants": [
+      {
+        "src": "/optimized/visuals/tee-480.webp",
+        "width": 480,
+        "height": 362,
+        "bytes": 17006
+      },
+      {
+        "src": "/optimized/visuals/tee-768.webp",
+        "width": 768,
+        "height": 579,
+        "bytes": 35848
+      },
+      {
+        "src": "/optimized/visuals/tee-1200.webp",
+        "width": 1200,
+        "height": 904,
+        "bytes": 82966
+      },
+      {
+        "src": "/optimized/visuals/tee-1600.webp",
+        "width": 1600,
+        "height": 1205,
+        "bytes": 148106
+      },
+      {
+        "src": "/optimized/visuals/tee-1800.webp",
+        "width": 1800,
+        "height": 1356,
+        "bytes": 193112
+      }
+    ],
+    "default": "/optimized/visuals/tee-1200.webp",
+    "share": "/optimized/visuals/tee-share.jpg",
+    "shareBytes": 130398
+  },
   "/visuals/uniform.jpg": {
     "width": 4500,
     "height": 5625,
@@ -537,5 +578,35 @@
     "default": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover-1200.webp",
     "share": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover-share.jpg",
     "shareBytes": 111062
+  },
+  "/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02.webp": {
+    "width": 327,
+    "height": 264,
+    "originalBytes": 16030,
+    "originalSha256": "f876e9e3aaf575fa83919d9c33b2f5d0708ae2991c7f5f3bafabde63e893f5c7",
+    "variants": [
+      {
+        "src": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02-327.webp",
+        "width": 327,
+        "height": 264,
+        "bytes": 10808
+      }
+    ],
+    "default": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-02-327.webp"
+  },
+  "/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03.webp": {
+    "width": 410,
+    "height": 330,
+    "originalBytes": 18334,
+    "originalSha256": "40405552ffe09b65426ebf95178521c0703f9c0093ba786136ad3a2f62f67319",
+    "variants": [
+      {
+        "src": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03-410.webp",
+        "width": 410,
+        "height": 330,
+        "bytes": 13810
+      }
+    ],
+    "default": "/optimized/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03-410.webp"
   }
 }
