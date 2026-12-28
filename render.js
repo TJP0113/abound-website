@@ -182,7 +182,7 @@ function projectCard(project, { heading = 'h3', sizes }) {
 // One, two or three photos each get their own arrangement; the first photo is always the largest.
 function projectPhotos(project, eager = false) {
   const photos = project.images.slice(0, 3);
-  const shares = { 1: [1], 2: [.58, .42], 3: [.67, .33, .33] }[photos.length];
+  const shares = { 1: [.5], 2: [.29, .21], 3: [.35, .15, .15] }[photos.length];
   return `<div class="photos photos-${photos.length}">${photos.map((entry, index) => photo(imagePath(entry), { alt: entry.alt || project.alt, focus: entry.focus || imageFocus[imagePath(entry)], sizes: columnSizes(shares[index], index && photos.length === 3 ? '45vw' : undefined), loading: eager && index === 0 ? 'eager' : 'lazy', priority: eager && index === 0 ? 'high' : 'auto' })).join('')}</div>`;
 }
 
@@ -299,7 +299,7 @@ function portfolio() {
     ${nav()}<main id="top" tabindex="-1">
       ${pageHero('我们的作品', 'Ideas, carried <br /><b>all the way</b> <br />through', 'Uniform work from our Johor Bahru studio, with sample images for branding and merchandise.', '来自新山工作室的制服作品，品牌与周边暂用示范图片。')}
       ${section(`<div class="filters" role="group" aria-label="Filter projects">${filters.map(({ key, label }) => `<button type="button" data-filter="${key}" aria-pressed="${key === 'all'}">${key === 'all' ? 'All' : label} <span lang="zh-Hans">${categoryZh[key]}</span></button>`).join('')}</div>
-        ${projects.map((project, index) => `<article class="project" data-categories="${project.categories.join(' ')}"><a href="/portfolio/${project.slug}"><div class="project-head"><h2>${projectName(project)}</h2><p>${projectMeta(project)}</p>${arrow}</div>${projectPhotos(project, index === 0)}</a></article>`).join('')}`, 'project-list')}
+        <div class="project-grid">${projects.map((project, index) => `<article class="project" data-categories="${project.categories.join(' ')}"><a href="/portfolio/${project.slug}"><div class="project-head"><h2>${projectName(project)}</h2><p>${projectMeta(project)}</p>${arrow}</div>${projectPhotos(project, index === 0)}</a></article>`).join('')}</div>`, 'project-list')}
       ${closing()}
     </main>${footer()}`;
 }
