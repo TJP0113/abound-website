@@ -104,7 +104,7 @@ function footer() {
     <footer class="site-footer">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="footer-mark" href="/" aria-label="Abound Creation home">${responsiveImage(imagePath(imageMap.shared.logo), 'Abound Creation', { sizes: '(max-width: 700px) 105px, 118px' })}</a>
+          <a class="footer-mark" href="/" aria-label="Abound Creation home">${responsiveImage(imagePath(imageMap.shared.logo), 'Abound Creation', { sizes: '(max-width: 700px) 105px, (max-width: 900px) 118px, (max-width: 1200px) 26vw, 17vw' })}</a>
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
