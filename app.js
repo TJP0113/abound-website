@@ -151,6 +151,33 @@ document.querySelectorAll('[data-scroller]').forEach(root => {
     track.scrollTo({ left: next.classList.contains('is-end') ? 0 : track.scrollLeft + step, behavior: motionPreference.matches ? 'auto' : 'smooth' });
   });
   track.addEventListener('scroll', update, { passive: true });
+  // Mouse users can drag the row; touch already scrolls natively.
+  let startX = 0, startLeft = 0, pointer = null, dragged = false;
+  track.addEventListener('dragstart', event => event.preventDefault());
+  track.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    pointer = event.pointerId; startX = event.clientX; startLeft = track.scrollLeft; dragged = false;
+  });
+  track.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointer) return;
+    const distance = event.clientX - startX;
+    if (!dragged && Math.abs(distance) < 6) return;
+    if (!dragged) { dragged = true; track.classList.add('is-dragging'); track.setPointerCapture(pointer); }
+    track.scrollLeft = startLeft - distance;
+  });
+  const endDrag = event => {
+    if (event.pointerId !== pointer) return;
+    pointer = null;
+    track.classList.remove('is-dragging');
+  };
+  ['pointerup', 'pointercancel'].forEach(name => window.addEventListener(name, endDrag));
+  // Letting go after a drag must not open the project.
+  track.addEventListener('click', event => {
+    if (!dragged) return;
+    dragged = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
   window.addEventListener('resize', update);
   update();
 });

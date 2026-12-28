@@ -237,7 +237,7 @@ function home() {
         <div class="service-cells frame">${services.map(service => `<a href="/services/${service.slug}"${service.slug === 'uniform' ? ' class="is-featured"' : ''}><h3>${service.title}${zh(service.titleZh)}</h3>${arrow}</a>`).join('')}</div>`)}
 
       ${section(`<div class="title-row">${title('精选作品', 'One idea,<br /><b>many expressions</b>', { id: 'work-title' })}${textLink('View all projects', '/portfolio')}</div>
-        <div class="work-scroller" data-scroller><div class="work-track" data-scroller-track>${projects.map((project, index) => projectCard(project, { sizes: columnSizes(index ? .35 : .5, '75vw') })).join('')}</div>
+        <div class="work-scroller" data-scroller><div class="work-track" data-scroller-track>${projects.map(project => projectCard(project, { sizes: columnSizes(.42, '78vw') })).join('')}</div>
         <button class="work-next" type="button" aria-label="Show more projects" data-scroller-next hidden>${flatArrow('right')}</button></div>`, 'follows', 'aria-labelledby="work-title"')}
 
       ${section(`${titleRow('我们的客户', 'Our <b>clients</b>', 'We’re proud to work alongside people building something meaningful.', '很荣幸与用心经营事业的客户同行。')}

@@ -378,17 +378,19 @@ a.card:hover h3 { color: var(--accent-deep); }
 .service-cells:not(:hover, :focus-within) .is-featured .zh, .service-cells a:is(:hover, :focus-visible) .zh { color: #cfcfd1; }
 .service-cells:not(:hover, :focus-within) .is-featured .link-arrow, .service-cells a:is(:hover, :focus-visible) .link-arrow { color: #ff5a54; }
 
-.work-scroller { position: relative; margin: clamp(36px, 4.4vw, 72px) calc(var(--side-end) * -1) 0 0; }
+.work-scroller { --card: clamp(300px, 38vw, 960px); --card-height: calc(var(--card) * .75); position: relative; margin: clamp(36px, 4.4vw, 72px) calc(var(--side-end) * -1) 0 0; }
 .work-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 0 var(--side-end) 4px 0; }
 .work-track::-webkit-scrollbar { display: none; }
-.work-track .project-card { flex: 0 0 clamp(290px, 30.5vw, 520px); scroll-snap-align: start; }
-.work-track .project-card:first-child { flex-basis: clamp(290px, 44.4vw, 760px); }
-.work-track .project-image { height: clamp(270px, 30.5vw, 520px); }
+.work-track .project-card { flex: 0 0 var(--card); scroll-snap-align: start; }
+.work-track .project-image { height: var(--card-height); }
+.work-track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.work-track.is-dragging a { cursor: grabbing; }
+@media (hover: hover) and (pointer: fine) { .work-track:not(.is-dragging) { cursor: grab; } }
 .project-image { overflow: hidden; background: var(--grey); }
 .project-card h3 { margin-top: 18px; }
 .project-card p, .project-head p { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 16px; color: var(--muted); }
 .project-card:hover h3, .project a:hover h2 { color: var(--accent-deep); }
-.work-next { position: absolute; right: clamp(20px, 3.6vw, 60px); top: clamp(206px, calc(30.5vw - 64px), 456px); width: 64px; height: 64px; }
+.work-next { position: absolute; right: clamp(20px, 3.6vw, 60px); top: calc(var(--card-height) - 64px); width: 64px; height: 64px; }
 .work-next.is-end svg { transform: scaleX(-1); }
 .work-next, .round-controls button { display: grid; place-items: center; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; transition: background .2s ease, color .2s ease; }
 @media (hover: hover) { .work-next:hover, .round-controls button:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; } }
@@ -582,8 +584,9 @@ a.card:hover h3 { color: var(--accent-deep); }
   .service-cells a { min-height: 132px; padding: 16px; }
   .service-cells a:nth-child(odd) { border-left: 0; }
   .service-cells a:nth-child(n + 3) { border-top: 1px solid #c4c4c6; }
+  .work-scroller { --card: min(78vw, 460px); --card-height: calc(var(--card) * .93); }
   .work-track { gap: 14px; }
-  .work-next { width: 52px; height: 52px; top: 218px; right: 20px; }
+  .work-next { width: 52px; height: 52px; top: calc(var(--card-height) - 52px); right: 20px; }
   .client-logos { gap: 40px; padding: 8px 0 !important; }
   .client-logos li { flex: 0 0 124px; }
   .client-logos img { height: 52px; }
