@@ -282,6 +282,12 @@ main:focus { outline: none; }
 .header-cta:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
 .header-cta > .link-arrow { margin-left: 0; color: #ff5a54; }
 @media (min-width: 701px) { .header-cta { display: inline-flex; } }
+/* Wide footer: the same gap between the logo and every column. */
+@media (min-width: 1101px) {
+  .footer-top { grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 24px; }
+  .footer-reach { display: contents; }
+  .footer-mark { width: clamp(160px, 15vw, 292px); }
+}
 /* The footer keeps its original typeface. */
 .site-footer { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
 

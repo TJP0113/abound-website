@@ -96,7 +96,7 @@ function nav() {
 }
 
 function workingHours() {
-  return `<section class="working-hours" aria-label="Working hours"><h2>Working Hours <span lang="zh-Hans">营业时间</span></h2><dl><div><dt>MON–FRI</dt><dd>9:00 AM–6:00 PM</dd></div><div><dt>SAT–SUN</dt><dd>OFF</dd></div></dl></section>`;
+  return `<section class="working-hours" aria-label="Working hours"><h2>Working Hours</h2><dl><div><dt>MON–FRI</dt><dd>9:00 AM–6:00 PM</dd></div><div><dt>SAT–SUN</dt><dd>OFF</dd></div></dl></section>`;
 }
 
 function footer() {
@@ -104,7 +104,7 @@ function footer() {
     <footer class="site-footer">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="footer-mark" href="/" aria-label="Abound Creation home">${responsiveImage(imagePath(imageMap.shared.logo), 'Abound Creation', { sizes: '(max-width: 700px) 105px, (max-width: 900px) 118px, (max-width: 1200px) 26vw, 17vw' })}</a>
+          <a class="footer-mark" href="/" aria-label="Abound Creation home">${responsiveImage(imagePath(imageMap.shared.logo), 'Abound Creation', { sizes: '(max-width: 700px) 105px, (max-width: 900px) 118px, (max-width: 1100px) 26vw, (max-width: 1946px) 15vw, 292px' })}</a>
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
