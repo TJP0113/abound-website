@@ -211,7 +211,7 @@ const questions = [
   ['How do we get started?', '如何开始？', 'Message us on WhatsApp at +60 19-660 9102 with what you need. We’ll ask a few questions, then suggest the next step.', '通过 WhatsApp +60 19-660 9102 告诉我们你的需求，我们会先了解情况，再建议下一步。'],
   ['What is the minimum order for custom clothing?', '定制衣服最少要订多少件？', 'Uniforms, T-shirts and other custom clothing start from 5 pieces.', '制服、T 恤等衣服定制 5 件起订。'],
   ['How much does custom clothing cost?', '定制衣服多少钱？', 'The price depends on the quantity. Tell us how many pieces you need on WhatsApp and we’ll quote for your order.', '价钱视数量而定。通过 WhatsApp 告诉我们需要多少件，我们会为你报价。'],
-  ['How long does custom clothing take?', '定制衣服需要多久？', 'Production usually takes 2 to 4 weeks, which is 10 to 20 working days. Weekends are not counted.', '制作一般需要 2 至 4 个星期，即 10 至 20 个工作日，不包括周末。'],
+  ['How long does production take?', '制作需要多久？', 'Custom clothing usually takes 2 to 4 weeks (10 to 20 working days). Merchandise usually takes 2 weeks (10 working days). Weekends are not counted.', '衣服定制一般需要 2 至 4 个星期（10 至 20 个工作日），周边一般需要 2 个星期（10 个工作日），不包括周末。'],
   ['Do you work with businesses outside Johor?', '你们服务柔佛以外的客户吗？', 'Yes. We’re based in Johor, Malaysia and can work with clients in other locations.', '可以。我们位于马来西亚柔佛，也能与其他地区的客户合作。'],
 ];
 

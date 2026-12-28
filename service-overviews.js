@@ -22,7 +22,7 @@ const stories = {
     sections: [
       ['Product Categories', '产品类别', 'cards', 'Practical items for customers, staff and events.', '适合顾客、员工与活动的实用品牌周边。', [['Apparel & Bags', '服饰、帽子与帆布袋'], ['Drinkware & Lifestyle', '杯具、水瓶与生活用品'], ['Office & Event Essentials', '办公用品与活动周边']]],
       ['Customisation Options', '定制选择', 'feature', 'From a small logo on one item to a full gift set with packaging.', '从单件产品上的小标志，到连同包装的完整礼品套装。', [['Brand Artwork & Placement', '品牌图案与位置'], ['Printing, Engraving & Embroidery', '印刷、雕刻与刺绣'], ['Packaging & Gift Sets', '包装与礼品套装']]],
-      ['Gifts for Teams, Clients and Events', '企业礼品与活动周边', 'uses', 'Common reasons businesses order merchandise.', '企业定制周边的常见用途。', [['Team & Welcome Packs', '员工与迎新礼品'], ['Client Gifts', '客户礼品'], ['Events & Campaigns', '活动与推广周边']]],
+      ['Gifts for Teams, Clients and Events', '企业礼品与活动周边', 'uses', 'Common reasons businesses order merchandise. Production usually takes 2 weeks (10 working days, weekends not counted).', '企业定制周边的常见用途。制作一般需要 2 个星期（10 个工作日，不包括周末）。', [['Team & Welcome Packs', '员工与迎新礼品'], ['Client Gifts', '客户礼品'], ['Events & Campaigns', '活动与推广周边']]],
     ],
   },
   'marketing-services': {
