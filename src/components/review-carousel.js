@@ -29,7 +29,7 @@ export function initReviewCarousel(root, motionPreference) {
   const schedule = () => {
     window.clearTimeout(timer);
     if (!hovered && !focused && !document.hidden && !motionPreference.matches) {
-      timer = window.setTimeout(() => show(index + 1), 4000);
+      timer = window.setTimeout(() => show(index + 1), 3000);
     }
   };
   const show = (next, manual = false) => {

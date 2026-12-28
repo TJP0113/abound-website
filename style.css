@@ -1389,3 +1389,37 @@ main p.zh.zh-title { font-size: 17px; }
 .service-card h3, .service-card p { margin-inline: 20px; }
 .service-card p { margin-bottom: 24px; }
 .services-overview-grid { gap: clamp(24px, 2.4vw, 34px); }
+
+/* Small labels: 14px minimum. */
+.eyebrow, .about-page .eyebrow, .project-caption p, .approach-number, .home-reviews-selection, .home-review-navigation,
+.banner-count, .banner-pause, .footer-contact h2, .footer-nav h2, .footer-socials h2, .working-hours h2, .footer-bottom { font-size: 14px; }
+.eyebrow, .about-page .eyebrow, .approach-number, .footer-contact h2, .footer-nav h2, .footer-socials h2, .working-hours h2 { letter-spacing: .08em; }
+.project-caption p { letter-spacing: .04em; }
+.footer-bottom, .banner-count, .banner-pause { letter-spacing: .04em; }
+
+/* Even line breaks; the highlighted words stay together. */
+h1, h2, h3 { text-wrap: balance; }
+.services-heading .brand-gradient { white-space: nowrap; }
+
+/* Phones: WhatsApp stays in reach whenever no other WhatsApp button is on screen. */
+.mobile-whatsapp { display: none; }
+@media (max-width: 680px) {
+  .mobile-whatsapp {
+    position: fixed; z-index: 90; left: var(--gutter); right: var(--gutter); bottom: calc(12px + env(safe-area-inset-bottom));
+    min-height: 52px; padding: 0 18px; display: flex; align-items: center; gap: 10px;
+    background: var(--ink); color: var(--paper); font-size: 16px; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.22);
+    opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .mobile-whatsapp.is-visible { opacity: 1; visibility: visible; transform: none; }
+  .mobile-whatsapp .link-arrow { margin-left: auto; }
+  .mobile-whatsapp:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  /* Home service list: name and one line; the services page keeps the full text. */
+  .service-list .service-row p .zh { display: none; }
+  .service-list .service-row { grid-template-columns: minmax(0, 1fr) 20px; gap: 4px 12px; padding-block: 16px; }
+  .service-list .service-row h3 { grid-column: 1; font-size: 23px; }
+  .service-list .service-row h3 .zh { display: inline-block; margin: 0 0 0 10px; }
+  .service-list .service-row p { grid-column: 1 / -1; grid-row: 2; max-width: none; font-size: 15px; line-height: 1.5; }
+  .service-list .service-arrow { grid-column: 2; grid-row: 1; }
+  body:has(.menu-toggle[aria-expanded="true"]) .mobile-whatsapp { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .mobile-whatsapp { transform: none; transition: none; } }

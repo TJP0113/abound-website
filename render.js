@@ -167,7 +167,8 @@ function footer() {
         <span>Johor, Malaysia</span>
         <a href="#top">Back to top <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></a>
       </div>
-    </footer>`;
+    </footer>
+    <a class="mobile-whatsapp" href="https://wa.me/60196609102" target="_blank" rel="noreferrer">WhatsApp us <span lang="zh-Hans">联系我们</span> ${arrow}</a>`;
 }
 
 function projectCard(project, index = 0, aboveFold = false) {

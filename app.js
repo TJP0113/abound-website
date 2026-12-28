@@ -288,3 +288,14 @@ document.querySelectorAll('.qa-list details').forEach(details => {
     };
   });
 });
+
+// Phone WhatsApp button: hidden while the page's own WhatsApp button or the footer is on screen.
+const mobileWhatsapp = document.querySelector('.mobile-whatsapp');
+if (mobileWhatsapp && 'IntersectionObserver' in window) {
+  const onScreen = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.isIntersecting ? onScreen.add(entry.target) : onScreen.delete(entry.target));
+    mobileWhatsapp.classList.toggle('is-visible', onScreen.size === 0);
+  });
+  document.querySelectorAll('main .button[href*="wa.me"], .site-footer').forEach(element => observer.observe(element));
+}
