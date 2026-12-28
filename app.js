@@ -352,3 +352,46 @@ if (mobileWhatsapp && 'IntersectionObserver' in window) {
   });
   document.querySelectorAll('main .btn[href*="wa.me"], .site-footer').forEach(element => observer.observe(element));
 }
+
+// Hidden in the copyright line: a full-screen company loop for shop and meeting screens.
+document.querySelector('.show-trigger')?.addEventListener('click', event => {
+  const trigger = event.currentTarget;
+  if (document.querySelector('.show')) return;
+  const root = document.createElement('div');
+  root.className = 'show';
+  root.tabIndex = -1;
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-modal', 'true');
+  root.setAttribute('aria-label', 'Abound Creation showcase');
+  root.style.cssText = 'position:fixed;inset:0;z-index:1000;background:#ebebec';
+  document.body.append(root);
+  let stop = null, closed = false;
+  const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    stop?.();
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(name => document.removeEventListener(name, onFullscreen));
+    document.removeEventListener('keydown', onKey);
+    if (fullscreenElement()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    root.remove();
+    app.inert = false;
+    document.documentElement.style.overflow = '';
+    trigger.focus({ preventScroll: true });
+  };
+  const onFullscreen = () => { if (!fullscreenElement()) close(); };
+  const onKey = keyEvent => { if (keyEvent.key === 'Escape') close(); };
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(name => document.addEventListener(name, onFullscreen));
+  document.addEventListener('keydown', onKey);
+  root.addEventListener('click', close);
+  app.inert = true;
+  document.documentElement.style.overflow = 'hidden';
+  root.focus({ preventScroll: true });
+  // Must be asked for during the click. Phones that refuse it still get the loop over the whole page.
+  (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root)?.catch?.(() => {});
+  import('./showcase.js').then(({ startShowcase }) => {
+    if (closed) return;
+    root.style.cssText = '';
+    stop = startShowcase(root, { reducedMotion: motionPreference.matches });
+  }).catch(close);
+});

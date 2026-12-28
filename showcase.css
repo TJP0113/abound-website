@@ -1,0 +1,78 @@
+/* Full-screen company loop (showcase.js). */
+.show {
+  --move: 1.15s cubic-bezier(.76, 0, .2, 1);
+  --title: min(5.6vw, 13vh);
+  --line-colour: #b4b4b7; --dot-colour: var(--red);
+  position: fixed; inset: 0; z-index: 1000; overflow: hidden; cursor: none;
+  background: var(--grey); color: var(--ink); transition: background-color .9s ease, color .5s ease;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.show:focus { outline: none; }
+.show.has-hint { cursor: pointer; }
+.show[data-theme="white"] { background: #fff; }
+.show[data-theme="dark"] { background: #1b1b1c; color: #fff; --line-colour: #6d6d70; }
+.show[data-theme="red"] { background: #c4261f; color: #fff; --line-colour: rgb(255 255 255 / .55); --dot-colour: #fff; }
+
+.show-window { position: absolute; inset: 0; transition: clip-path var(--move), opacity .5s ease; will-change: clip-path; }
+.show-window.is-empty { opacity: 0; }
+.show-photo { position: absolute; top: 0; left: 0; transform-origin: 0 0; opacity: 0; transition: transform var(--move), opacity .7s ease; will-change: transform; }
+.show-photo.is-on { opacity: 1; z-index: 1; }
+.show-photo img { width: 100%; height: 100%; display: block; }
+.show-photo.is-on img { animation: show-drift 9s ease-out both; }
+@keyframes show-drift { from { transform: scale(1.07); } to { transform: none; } }
+
+.show-frame i { position: absolute; top: 0; left: 0; transition: transform var(--move), background-color .5s ease; }
+.show-frame .line { background: var(--line-colour); transform-origin: 0 0; }
+.show-frame .top, .show-frame .bottom { width: 100%; height: 1px; }
+.show-frame .left, .show-frame .right { width: 1px; height: 100%; }
+.show-frame .dot { width: max(10px, 1.3vmin); height: max(10px, 1.3vmin); margin: calc(max(10px, 1.3vmin) / -2); background: var(--dot-colour); }
+
+.show-words { position: absolute; z-index: 2; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.show-words.is-on { opacity: 1; visibility: visible; transition: opacity .3s ease .35s, visibility 0s; }
+.show-words p { margin: 0; }
+.at-left { left: 6vw; top: 0; bottom: 0; width: 36vw; }
+.at-right { left: 56vw; top: 0; bottom: 0; width: 40vw; }
+.at-wide { inset: 5vh 8vw; --title: min(7.4vw, 15vh); }
+.at-centre { inset: 0; align-items: center; text-align: center; }
+
+.show-title { font-size: var(--title); font-weight: 300; line-height: 1.04; letter-spacing: -.045em; text-transform: uppercase; }
+.show-title b { font-weight: 700; }
+.show-line { display: block; overflow: hidden; padding-bottom: .06em; white-space: nowrap; }
+.show-line > span { display: block; }
+.show-zh { margin-top: 2.4vmin !important; font-size: max(18px, 3.7vmin); line-height: 1.4; }
+.show-logo { width: min(26vw, 60vh); }
+.show-logo img { width: 100%; height: auto; display: block; }
+.show-logo.is-white img { filter: brightness(0) invert(1); }
+.show-contact { position: absolute; left: 0; right: 0; top: 76%; font-size: max(17px, 3vmin); line-height: 1.6; }
+
+.show-clients { list-style: none; margin: 6vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5vh 5vw; }
+.show-clients li { height: 13vh; display: flex; align-items: center; }
+.show-clients img { width: 100%; height: 100%; object-fit: contain; object-position: 0 50%; }
+
+/* Entrances replay each time a scene comes on. */
+.show-words.is-on .show-line > span { animation: show-rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.5s + var(--i) * 110ms); }
+.show-words.is-on .show-zh, .show-words.is-on .show-contact { animation: show-fade .6s ease .95s both; }
+.show-words.is-on .show-logo { animation: show-fade .7s ease .55s both; }
+.show-words.is-on .show-clients li { animation: show-fade .5s ease both; animation-delay: calc(.8s + var(--i) * 70ms); }
+@keyframes show-rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes show-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.show-hint { position: absolute; z-index: 3; left: 50%; bottom: 5vh; margin: 0; padding: 10px 16px; transform: translateX(-50%); background: #111; color: #fff; font-size: 15px; white-space: nowrap; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.show.has-hint .show-hint { opacity: 1; }
+
+.show.is-instant, .show.is-instant * { transition: none !important; }
+
+@media (orientation: portrait) {
+  .show { --title: 10.8vw; }
+  .at-left, .at-right { left: 8vw; right: 8vw; width: auto; top: 66vh; bottom: auto; }
+  .at-wide { inset: 5vh 11vw; --title: 9.4vw; }
+  .show-logo { width: 54vw; }
+  .show-contact { top: 69%; }
+  .show-clients { grid-template-columns: repeat(2, 1fr); gap: 3.5vh 10vw; }
+  .show-clients li { height: 9vh; }
+}
+
+/* Asked for less motion: scenes change with a plain fade. */
+.show.is-still .show-window, .show.is-still .show-frame i { transition-duration: 0s; }
+.show.is-still .show-photo { transition: opacity .7s ease; }
+.show.is-still :is(img, .show-line > span) { animation: none !important; }

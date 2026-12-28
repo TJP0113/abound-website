@@ -151,7 +151,7 @@ function footer() {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Abound Creation. All rights reserved.</span>
+        <button class="show-trigger" type="button" aria-label="© 2026 Abound Creation. All rights reserved. Play the company showcase in full screen">© 2026 Abound Creation. All rights reserved.</button>
         <span>Johor, Malaysia</span>
         <a href="#top">Back to top <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></a>
       </div>
