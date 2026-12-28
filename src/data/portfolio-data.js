@@ -31,7 +31,7 @@ export const portfolioProjects = [
     services: ['/services/uniform'], client: 'STICKJOBS', location: 'Johor Bahru',
     description: 'Black polo uniforms with yellow STICKJOBS branding, for an auto detailing shop in Johor Bahru.',
     descriptionZh: '为新山汽车美容店 STICKJOBS 设计的黑色 Polo 制服，配黄色品牌标识。',
-    story: ['Easy to spot from every side.', '从每个角度都认得出', 'The logo sits on the chest, along the side and across the back. Yellow on black keeps it clear wherever the team is standing.', '标识放在胸前、侧身与背面，黑底黄字，团队站在哪里都看得清楚。'],
+    story: ['Logo on the front, side and back.', '标识放在前、侧、后三面', 'The STICKJOBS logo sits on the chest, along the side and across the back, in yellow on a black polo.', 'STICKJOBS 的标识放在胸前、侧身与背面，黑色 Polo 衫配黄色字。'],
     // Existing metadata preserved; optional for new projects, which get generated defaults.
     seo: {
       title: 'STICKJOBS Auto Detailing Uniforms 制服作品 | Abound Creation',
@@ -46,7 +46,7 @@ export const portfolioProjects = [
     services: ['/services/branding'], client: null, location: null,
     description: 'A brand colour system for print, shown on swatch cards.',
     descriptionZh: '以色卡呈现、用于印刷的品牌色彩系统。',
-    story: ['Colour that stays the same.', '颜色处处一致', 'Each card carries its CMYK and HEX values, so print and screen work from the same reference.', '每张色卡都标明 CMYK 与 HEX 数值，印刷与屏幕使用同一个标准。'],
+    story: ['Colour values on every card.', '每张色卡都有色值', 'Each card carries its CMYK and HEX values, so print and screen work from the same reference.', '每张色卡都标明 CMYK 与 HEX 数值，印刷与屏幕使用同一个标准。'],
     seo: {
       title: 'More Than a Brand: Colour System 品牌作品 | Abound Creation',
       description: 'A brand colour system shown on swatch cards with CMYK and HEX values, by Abound Creation in Johor Bahru. 以色卡呈现的品牌色彩系统。',
@@ -60,7 +60,7 @@ export const portfolioProjects = [
     services: ['/services/merchandise'], client: null, location: null,
     description: 'A canvas tote bag and small branded goods, shown together in a shop display.',
     descriptionZh: '帆布袋与品牌小物，一起陈列在店内。',
-    story: ['Made to be used.', '为日常使用而做', 'A bag that people carry keeps a brand in view long after they leave the shop.', '顾客每天背着的袋子，离开店后仍让人看见品牌。'],
+    story: ['A tote bag and small goods.', '帆布袋与小物', 'A canvas tote bag with green artwork, shown alongside smaller packaged goods.', '帆布袋上有绿色图案，旁边陈列着其他包装小物。'],
     seo: {
       title: 'Everyday Objects: Branded Merchandise 周边作品 | Abound Creation',
       description: 'A canvas tote bag and small branded goods in a shop display, by Abound Creation in Johor Bahru. 帆布袋与品牌小物周边作品。',

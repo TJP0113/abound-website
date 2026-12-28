@@ -6,17 +6,17 @@ export const SITE_URL = 'https://www.aboundcreation.com';
 // These routes are the only indexable pages. Keep aliases out of the sitemap.
 const teamPhoto = '/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp';
 export const pages = [
-  ['/', 'Branding, Uniforms & Merchandise in Johor Bahru | Abound Creation', 'Johor Bahru design studio for logos, custom uniforms, merchandise, print, photography and marketing. 新山品牌设计、制服与周边定制。WhatsApp us to start.', teamPhoto],
+  ['/', 'Branding, Uniforms & Merchandise in Johor Bahru | Abound Creation', 'Branding and creative studio in Johor Bahru (JB) for logos, custom uniforms, merchandise, print, photography and marketing. 新山品牌设计、制服与周边定制。WhatsApp us to start.', teamPhoto],
   ['/about', 'About Our Johor Bahru Design Studio 关于我们 | Abound Creation', 'Abound Creation is a design studio in Johor Bahru for logos, uniforms, merchandise and content. 位于新山的设计工作室，设计标志、制服、周边与内容。', '/visuals/poster.jpg'],
   ['/portfolio', 'Uniform, Branding & Merchandise Work 作品 | Abound Creation', 'See uniform, branding and merchandise work by Abound Creation, a design studio in Johor Bahru. 查看新山设计工作室的制服、品牌与周边作品。', '/visuals/posting-02.jpg'],
   ['/contact', 'Contact Us in Johor Bahru 联系我们 | Abound Creation', 'WhatsApp +60 19-660 9102 or find us at 4, Jalan Seroja 41, Taman Johor Jaya, Johor Bahru. Open Monday to Friday, 9am to 6pm. 新山设计工作室联系方式。', '/visuals/business-card.jpg'],
   ['/services', 'Design Services in Johor Bahru 新山设计服务 | Abound Creation', 'Branding, custom uniforms, graphic design, merchandise, photography and marketing from one Johor Bahru studio. 品牌、制服、平面、周边、摄影与营销服务。', '/visuals/cover.jpg'],
-  ['/services/branding', 'Branding & Logo Design Johor Bahru 新山品牌设计 | Abound Creation', 'Logo design, colours, typography and brand guidelines for businesses in Johor Bahru. 新山标志设计与品牌识别，从标志、色彩、字体到使用规范。', '/visuals/business-card.jpg'],
-  ['/services/uniform', 'Custom Uniforms Johor Bahru 新山制服定制 | Abound Creation', 'Custom polos, shirts, T-shirts, aprons, jackets and jerseys in Johor Bahru, printed or embroidered. 新山制服定制：Polo 衫、T 恤、围裙、外套与球衣。', teamPhoto],
-  ['/services/graphic', 'Graphic Design Johor Bahru 新山平面设计 | Abound Creation', 'Posters, social media posts, packaging, business materials, signage and event graphics. 新山平面设计：海报、社交帖文、包装、企业物料与活动视觉。', '/visuals/posting-02.jpg'],
-  ['/services/merchandise', 'Custom Merchandise Johor Bahru 新山周边定制 | Abound Creation', 'Custom tote bags, caps, drinkware, office items and corporate gift sets with your logo. 新山周边与礼品定制：帆布袋、帽子、杯具、办公用品与礼品套装。', '/visuals/posting-03.jpg'],
-  ['/services/photo-videography', 'Photography & Video Johor Bahru 新山摄影 | Abound Creation', 'Product, food, team and event photography in Johor Bahru, plus short videos for social media. 新山产品、美食、团队与活动摄影，以及社交短视频拍摄。', '/visuals/cover.jpg'],
-  ['/services/marketing-services', 'Social Media & Marketing Johor Bahru 新山营销 | Abound Creation', 'Content planning, social media design, copywriting, short videos and ad creative in Johor Bahru. 新山社交媒体内容规划、设计、文案、短视频与广告素材。', '/visuals/poster.jpg'],
+  ['/services/branding', 'Branding & Logo Design Johor Bahru 新山品牌设计 | Abound Creation', 'Branding and creative studio in Johor Bahru (JB): logo design, colours, typography and brand guidelines. 新山标志设计与品牌识别，从标志、色彩、字体到使用规范。', '/visuals/business-card.jpg'],
+  ['/services/uniform', 'Custom Uniforms Johor Bahru (JB) 新山制服定制 | Abound Creation', 'Corporate uniforms, T-shirt printing and logo embroidery in JB. Polos, shirts, aprons, jackets and jerseys. 新山制服定制、T 恤印刷与标志刺绣。', teamPhoto],
+  ['/services/graphic', 'Graphic Design Johor Bahru 新山平面设计 | Abound Creation', 'Posters, social media posts, packaging, business materials, signage and event graphics from a JB design studio. 新山平面设计：海报、社交帖文、包装、企业物料与活动视觉。', '/visuals/posting-02.jpg'],
+  ['/services/merchandise', 'Custom Merchandise Johor Bahru (JB) 新山周边定制 | Abound Creation', 'Corporate gifts and tote bag printing in JB. Bags, caps, drinkware, office items and gift sets with your logo. 新山周边与企业礼品定制：帆布袋、帽子、杯具、办公用品与礼品套装。', '/visuals/posting-03.jpg'],
+  ['/services/photo-videography', 'Photography & Video Johor Bahru 新山摄影 | Abound Creation', 'Product, food, team and event photography in Johor Bahru (JB), plus short videos for social media. 新山产品、美食、团队与活动摄影，以及社交短视频拍摄。', '/visuals/cover.jpg'],
+  ['/services/marketing-services', 'Social Media & Marketing Johor Bahru 新山营销 | Abound Creation', 'Content planning, social media design, copywriting, short videos and ad creative in Johor Bahru (JB). 新山社交媒体内容规划、设计、文案、短视频与广告素材。', '/visuals/poster.jpg'],
 ].map(([path, title, description, visual]) => ({ path, title, description, image: socialImage(visual) })).concat(portfolioProjects.map(project => ({
   path: `/portfolio/${project.slug}`,
   title: project.seo?.title || `${project.title} | Abound Creation`,
@@ -58,7 +58,7 @@ export function businessSchema() {
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/abound-logo.png`,
     image: SITE_URL + socialImage(teamPhoto),
-    description: 'Design studio in Johor Bahru for branding, custom uniforms, graphic design, merchandise, photography and marketing.',
+    description: 'Branding and creative studio in Johor Bahru (JB) for branding, custom uniforms, graphic design, merchandise, photography and marketing.',
     email: 'aboundcreation@gmail.com',
     telephone: '+60 19-660 9102',
     contactPoint: [

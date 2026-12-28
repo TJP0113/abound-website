@@ -3,7 +3,7 @@ import { outlineIcon } from './icons.js';
 // Concise bilingual service stories; imagery remains replaceable demo content.
 const stories = {
   branding: {
-    intro: ['One look for your brand, from the logo to the guidelines.', '从标志到使用规范，为品牌建立统一的形象。'],
+    intro: ['We are a branding and creative studio. From the logo to the guidelines, we give your brand one look.', '从标志到使用规范，为品牌建立统一的形象。'],
     sections: [
       ['Brand Foundation', '品牌基础', 'direction', 'We agree on what your brand stands for and how it should look before we draw the logo.', '设计标志之前，先确定品牌的理念与视觉方向。', [['Brand Direction', '品牌方向'], ['Moodboard & Concept', '情绪板与概念']]],
       ['Brand Identity & Applications', '品牌识别与应用', 'gallery', 'The same logo, colours and type on packaging, print, uniforms and screens.', '包装、印刷、制服与屏幕，都使用同一套标志、色彩与字体。', [['Logo, Colour & Typography', '标识、色彩与字体'], ['Packaging & Printed Materials', '包装与印刷物料'], ['Uniforms & Digital Touchpoints', '制服与数字平台']]],
@@ -11,15 +11,15 @@ const stories = {
     ],
   },
   uniform: {
-    intro: ['Polos, shirts, T-shirts, aprons, jackets and jerseys with your logo.', 'Polo 衫、衬衫、T 恤、围裙、外套与球衣，加上你的标志。'],
+    intro: ['Corporate uniforms and T-shirt printing. Polos, T-shirts, shirts, aprons, jackets and jerseys, printed or embroidered with your logo.', '企业制服与 T 恤印刷。Polo 衫、T 恤、衬衫、围裙、外套与球衣，印刷或刺绣你的标志。'],
     sections: [
       ['Uniform Types', '制服类型', 'cards', 'Choose the garment that suits how your team works.', '按团队的工作方式选择合适的服装。', [['Corporate & Workwear', '企业与工作服', 'Corporate uniforms, shirts, polos and aprons.', '企业制服、衬衫、Polo 衫与围裙。'], ['Everyday & Events', '日常与活动', 'Everyday T-shirts, event wear and jackets.', '日常 T 恤、活动服与外套。'], ['Sport & Teamwear', '运动与团队', 'Jerseys, sportswear and team uniforms.', '球衣、运动服与团队服。']]],
-      ['Materials and Customisation', '面料与定制', 'materials', 'We help you choose the right feel, fit and finish.', '协助你选择合适的手感、版型与品牌制作方式。', [['Fabric', '面料', 'Cotton, blends and performance fabrics selected for comfort and use.', '根据舒适度与用途，选择棉、混纺或功能面料。'], ['Fit', '版型', 'Regular, relaxed or custom cuts for your team.', '为团队选择常规、宽松或定制裁剪。'], ['Printing & Embroidery', '印刷与刺绣', 'A suitable branding method for your artwork and garments.', '根据图案与服装，搭配适合的品牌制作工艺。']]],
-      ['Our Process', '我们的流程', 'process', 'Three steps, from your first message to finished uniforms.', '从第一次沟通到成品，共三个步骤。', [['Brief & Select', '沟通需求与选款'], ['Design & Confirm', '确认设计、面料与尺码'], ['Produce & Deliver', '制作与交付']]],
+      ['Materials and Customisation', '面料与定制', 'materials', 'We help you choose the right feel, fit and finish.', '协助你选择合适的手感、版型与品牌制作方式。', [['Fabric', '面料', 'Cotton, blends and performance fabrics selected for comfort and use.', '根据舒适度与用途，选择棉、混纺或功能面料。'], ['Fit', '版型', 'Regular, relaxed or custom cuts for your team.', '为团队选择常规、宽松或定制裁剪。'], ['Logo Printing & Embroidery', '标志印刷与刺绣', 'A suitable branding method for your artwork and garments.', '根据图案与服装，搭配适合的品牌制作工艺。']]],
+      ['Our Process', '我们的流程', 'process', 'Three steps, from your first message to finished uniforms. Our studio is in Taman Johor Jaya, Johor Bahru.', '制服订制共三个步骤，从第一次沟通到成品。工作室位于新山 Taman Johor Jaya。', [['Brief & Select', '沟通需求与选款'], ['Design & Confirm', '确认设计、面料与尺码'], ['Produce & Deliver', '制作与交付']]],
     ],
   },
   merchandise: {
-    intro: ['Tote bags, caps, drinkware, office items and gift sets with your brand.', '帆布袋、帽子、杯具、办公用品与礼品套装，印上你的品牌。'],
+    intro: ['Corporate gifts and tote bag printing. Bags, caps, drinkware, office items and gift sets with your brand on them.', '企业礼品与帆布袋印刷。帆布袋、帽子、杯具、办公用品与礼品套装，印上你的品牌。'],
     sections: [
       ['Product Categories', '产品类别', 'cards', 'Practical items for customers, staff and events.', '适合顾客、员工与活动的实用品牌周边。', [['Apparel & Bags', '服饰、帽子与帆布袋'], ['Drinkware & Lifestyle', '杯具、水瓶与生活用品'], ['Office & Event Essentials', '办公用品与活动周边']]],
       ['Customisation Options', '定制选择', 'feature', 'From a small logo on one item to a full gift set with packaging.', '从单件产品上的小标志，到连同包装的完整礼品套装。', [['Brand Artwork & Placement', '品牌图案与位置'], ['Printing, Engraving & Embroidery', '印刷、雕刻与刺绣'], ['Packaging & Gift Sets', '包装与礼品套装']]],
@@ -35,7 +35,7 @@ const stories = {
     ],
   },
   graphic: {
-    intro: ['Posters, social media posts, packaging, business materials and signage.', '海报、社交帖文、包装、企业物料与标识。'],
+    intro: ['Posters, social media posts, packaging, business materials and signage.', '新山设计公司，为你设计海报、社交帖文、包装、企业物料与标识。'],
     sections: [
       ['Design Categories', '设计类别', 'categories', 'Design for the materials your business uses every day.', '为企业日常使用的物料做设计。', [['Marketing & Social', '营销与社交视觉'], ['Corporate & Print', '企业资料与印刷设计'], ['Packaging', '包装设计'], ['Events & Environmental Graphics', '活动与空间视觉']]],
       ['Selected Applications', '应用展示', 'gallery', 'From a business card to event signage.', '从一张名片到活动现场的标识。', [['Posters & Social Content', '海报与社交内容'], ['Business Materials & Packaging', '企业物料与包装'], ['Signage & Event Graphics', '标识与活动视觉']]],
@@ -53,12 +53,12 @@ const stories = {
 
 // Page headings carry the words customers search for, in both languages.
 const headings = {
-  'branding': ['Branding and logo design in Johor Bahru', '新山品牌与标志设计'],
-  'uniform': ['Custom uniforms in Johor Bahru', '新山制服定制'],
-  'merchandise': ['Custom merchandise in Johor Bahru', '新山周边定制'],
-  'marketing-services': ['Social media and marketing in Johor Bahru', '新山社交媒体与营销'],
-  'graphic': ['Graphic design in Johor Bahru', '新山平面设计'],
-  'photo-videography': ['Photography and video in Johor Bahru', '新山摄影与影片'],
+  'branding': ['Branding and logo design in Johor Bahru (JB)', '新山品牌与标志设计'],
+  'uniform': ['Custom uniforms in Johor Bahru (JB)', '新山制服定制'],
+  'merchandise': ['Custom merchandise in Johor Bahru (JB)', '新山周边定制'],
+  'marketing-services': ['Social media and marketing in Johor Bahru (JB)', '新山社交媒体与营销'],
+  'graphic': ['Graphic design in Johor Bahru (JB)', '新山平面设计'],
+  'photo-videography': ['Photography and video in Johor Bahru (JB)', '新山摄影与影片'],
 };
 
 // Alt text describes the picture that is actually shown, keyed by its file.

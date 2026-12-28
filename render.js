@@ -44,8 +44,8 @@ const services = [
     offerings: ['Campaign and promotional graphics', 'Print and marketing collateral', 'Packaging and layout design', 'Digital graphics and branded templates'],
   },
   {
-    number: '04', title: 'Merchandise', slug: 'merchandise', titleZh: '周边定制', descriptionZh: '帆布袋、帽子、杯具、办公用品与礼品套装，印上你的品牌。', image: imagePath(imageMap.services[serviceImageKeys['merchandise']].hero), alt: 'Canvas tote bag and small branded goods in a shop display',
-    description: 'Tote bags, caps, drinkware, office items and gift sets with your brand on them.',
+    number: '04', title: 'Merchandise', slug: 'merchandise', titleZh: '周边定制', descriptionZh: '帆布袋、帽子、杯具、办公用品与企业礼品，印上你的品牌。', image: imagePath(imageMap.services[serviceImageKeys['merchandise']].hero), alt: 'Canvas tote bag and small branded goods in a shop display',
+    description: 'Tote bags, caps, drinkware, office items and corporate gifts with your brand on them.',
     headline: 'Bring your brand into people’s everyday.',
     detail: 'We create merchandise that feels considered, useful and worth keeping. Each item is selected and designed to carry your identity naturally, whether it is for a team, an event or a customer community.',
     offerings: ['Merchandise concept and curation', 'Branded gifts and event items', 'Product graphics and packaging', 'Coordinated merchandise collections'],
@@ -123,7 +123,7 @@ function nav() {
 }
 
 function workingHours() {
-  return `<section class="working-hours" aria-label="Working hours"><h2>Working Hours <span lang="zh-Hans">营业时间</span></h2><dl><div><dt>MON–FRI</dt><dd>9:00 AM–6:00 PM</dd></div><div><dt>SAT–SUN</dt><dd>Closed <span lang="zh-Hans">休息</span></dd></div></dl></section>`;
+  return `<section class="working-hours" aria-label="Working hours"><h2>Working Hours <span lang="zh-Hans">营业时间</span></h2><dl><div><dt>MON–FRI</dt><dd>9:00 AM–6:00 PM</dd></div><div><dt>SAT–SUN</dt><dd>OFF</dd></div></dl></section>`;
 }
 
 function footer() {
@@ -203,7 +203,7 @@ function cta() {
     <section class="closing-cta">
       <div class="closing-content">
         <div class="closing-title"><h2>Let’s make your<br /><em class="brand-gradient">brand add up.</em></h2><p class="zh zh-title" lang="zh-Hans">让你的品牌更完整</p></div>
-        <div><p>Send us what you need, how many and by when. We’ll reply with the next step.<span class="zh" lang="zh-Hans">把需求、数量和时间发给我们，我们会回复下一步。</span></p><a class="button button-dark" href="https://wa.me/60196609102" target="_blank" rel="noreferrer">WhatsApp us ${arrow}</a></div>
+        <div><p>Tell us what you’re building. We’ll help bring every part of it together.<span class="zh" lang="zh-Hans">告诉我们你的计划，我们会协助把每个部分连接起来。</span></p><a class="button button-dark" href="https://wa.me/60196609102" target="_blank" rel="noreferrer">WhatsApp us ${arrow}</a></div>
       </div>
     </section>`;
 }
@@ -261,7 +261,7 @@ function home() {
 
       <section class="intro-statement has-texture texture-left" style="--atmosphere-texture:url('${imagePath(imageMap.home.texture)}')">
         <div><h2>Your one-stop<br /><em class="brand-gradient">brand design studio.</em></h2><p class="zh zh-title" lang="zh-Hans">你的一站式品牌设计工作室</p></div>
-        <div><p>We are a design studio in Johor Bahru, Malaysia. We design your logo and brand identity, then carry it onto uniforms, merchandise, print, photos and marketing, so everything your customers see matches.</p><p class="zh" lang="zh-Hans">我们是马来西亚新山的设计工作室。从标志与品牌识别开始，延伸到制服、周边、印刷、摄影与营销，让顾客看到的每一处都一致。</p><a class="button button-dark intro-about-link" href="/about">About Us ${arrow}</a></div>
+        <div><p>We are a branding and creative studio in Johor Bahru (JB), Malaysia. We design your logo and brand identity, then carry it onto uniforms, merchandise, print, photos and marketing, so everything your customers see matches.</p><p class="zh" lang="zh-Hans">我们是马来西亚新山（JB）的设计公司。从标志与品牌识别开始，延伸到制服、周边、印刷、摄影与营销，让顾客看到的每一处都一致。</p><a class="button button-dark intro-about-link" href="/about">About Us ${arrow}</a></div>
       </section>
 
       <section class="selected-work section-pad">
@@ -284,7 +284,7 @@ function home() {
       <section class="clients-section" aria-labelledby="clients-title">
         <div class="clients-heading">
           <h2 id="clients-title">Our clients.<span class="zh zh-title" lang="zh-Hans">我们的客户</span></h2>
-          <p>Some of the businesses we have worked with.<span class="zh" lang="zh-Hans">我们合作过的部分企业。</span></p>
+          <p>We’re proud to work alongside people building something meaningful.<span class="zh" lang="zh-Hans">很荣幸与用心经营事业的客户同行。</span></p>
         </div>
         <div class="clients-marquee" role="group" aria-label="Client logos moving from right to left">
           <div class="clients-track">${clientLogoRow()}${clientLogoRow(true)}</div>
@@ -321,9 +321,9 @@ function home() {
           <div class="approach-top"><h2 class="section-label">How we work<span class="zh zh-title" lang="zh-Hans">我们的合作方式</span></h2><a class="text-link" href="/about">Our approach ${arrow}</a></div>
           <div class="approach-steps">
             <article class="approach-step"><span class="approach-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 9.5h26v17H20l-8 6v-6H7z"/><path d="M13 16h14M13 21h9"/></svg></span><span class="approach-number">01</span><h3>Listen closely.<span class="zh" lang="zh-Hans">用心聆听</span></h3><p>We start with your goals, your people and what makes your brand distinct.<span class="zh" lang="zh-Hans">先了解你的目标、团队与品牌的独特之处。</span></p></article>
-            <article class="approach-step"><span class="approach-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5v9M20 26v9M5 20h9M26 20h9M9.4 9.4l6.3 6.3m8.6 8.6 6.3 6.3m0-21.2-6.3 6.3m-8.6 8.6-6.3 6.3"/><circle cx="20" cy="20" r="4"/></svg></span><span class="approach-number">02</span><h3>Find the idea.<span class="zh" lang="zh-Hans">找到核心想法</span></h3><p>We settle on one clear idea before we design, so every decision has a direction.<span class="zh" lang="zh-Hans">设计前先定下一个清楚的想法，让每个决定都有方向。</span></p></article>
-            <article class="approach-step"><span class="approach-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="11" height="11"/><rect x="22" y="7" width="11" height="11"/><rect x="7" y="22" width="11" height="11"/><rect x="22" y="22" width="11" height="11"/></svg></span><span class="approach-number">03</span><h3>Design the system.<span class="zh" lang="zh-Hans">建立设计系统</span></h3><p>We set the logo, colours and type, and use them the same way on everything.<span class="zh" lang="zh-Hans">定好标志、色彩与字体，在每一处都用同样的方式呈现。</span></p></article>
-            <article class="approach-step"><span class="approach-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="22" r="11"/><path d="M18 16v7l5 3M23 9h10v10M33 9 23 19"/></svg></span><span class="approach-number">04</span><h3>Carry it through.<span class="zh" lang="zh-Hans">落实到每个细节</span></h3><p>We apply the design to the uniforms, print and goods your customers will see.<span class="zh" lang="zh-Hans">把设计用到顾客看得见的制服、印刷品与周边上。</span></p></article>
+            <article class="approach-step"><span class="approach-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5v9M20 26v9M5 20h9M26 20h9M9.4 9.4l6.3 6.3m8.6 8.6 6.3 6.3m0-21.2-6.3 6.3m-8.6 8.6-6.3 6.3"/><circle cx="20" cy="20" r="4"/></svg></span><span class="approach-number">02</span><h3>Find the idea.<span class="zh" lang="zh-Hans">找到核心想法</span></h3><p>We uncover the central thought that gives every design decision direction.<span class="zh" lang="zh-Hans">找出核心概念，让每个设计决定都有方向。</span></p></article>
+            <article class="approach-step"><span class="approach-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="11" height="11"/><rect x="22" y="7" width="11" height="11"/><rect x="7" y="22" width="11" height="11"/><rect x="22" y="22" width="11" height="11"/></svg></span><span class="approach-number">03</span><h3>Design the system.<span class="zh" lang="zh-Hans">建立设计系统</span></h3><p>We build a consistent visual language across identity, uniforms and more.<span class="zh" lang="zh-Hans">为品牌识别、制服等建立统一的视觉语言。</span></p></article>
+            <article class="approach-step"><span class="approach-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="22" r="11"/><path d="M18 16v7l5 3M23 9h10v10M33 9 23 19"/></svg></span><span class="approach-number">04</span><h3>Carry it through.<span class="zh" lang="zh-Hans">落实到每个细节</span></h3><p>We bring the design to life across the touchpoints your audience meets.<span class="zh" lang="zh-Hans">把设计落实到顾客接触品牌的每个场景。</span></p></article>
           </div>
         </section>
         ${homeReviews()}
@@ -441,7 +441,7 @@ function contact() {
   return `
     ${nav()}<main id="top" tabindex="-1" class="inner-page contact-page">
       <section class="page-intro contact-intro">
-        <div class="contact-intro-copy"><span class="eyebrow">CONTACT · 联系我们</span><h1>Talk to our studio<br /><em class="brand-gradient">in Johor Bahru.</em></h1><p>Tell us what you need, how many and by when.</p><p class="zh" lang="zh-Hans">告诉我们你需要什么、数量多少、什么时候要。</p><a class="button button-dark" href="https://wa.me/60196609102" target="_blank" rel="noreferrer">WhatsApp us ${arrow}</a></div>
+        <div class="contact-intro-copy"><span class="eyebrow">CONTACT · 联系我们</span><h1>Talk to our studio<br /><em class="brand-gradient">in Johor Bahru.</em></h1><p>Our studio is in Taman Johor Jaya. Tell us what you need, how many and by when.</p><p class="zh" lang="zh-Hans">工作室在 Taman Johor Jaya。告诉我们你需要什么、数量多少、什么时候要。</p><a class="button button-dark" href="https://wa.me/60196609102" target="_blank" rel="noreferrer">WhatsApp us ${arrow}</a></div>
         <div class="contact-location">
           <iframe title="Abound Creation location — 4, Jalan Seroja 41, Johor Bahru" src="https://maps.google.com/maps?q=4%2C%20Jalan%20Seroja%2041%2C%20Taman%20Johor%20Jaya%2C%2081100%20Johor%20Bahru%2C%20Johor%2C%20Malaysia&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           <div class="contact-location-caption"><p>4, Jalan Seroja 41,<br />Taman Johor Jaya, 81100 Johor Bahru,<br />Johor, Malaysia</p><a class="text-link" href="https://maps.google.com/?q=4+Jalan+Seroja+41+Taman+Johor+Jaya+Johor+Bahru" target="_blank" rel="noreferrer">Open in Google Maps ${arrow}</a></div>
