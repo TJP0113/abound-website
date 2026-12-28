@@ -209,8 +209,9 @@ const questions = [
   ['What does one-stop brand design include?', '一站式品牌设计包括什么？', 'Branding, uniforms, graphic design, merchandise, photography, video and marketing. One studio keeps the design consistent across all of them.', '包括品牌、制服、平面设计、周边、摄影、影片与营销，由同一间工作室保持设计一致。'],
   ['Can I request just one service?', '可以只选一项服务吗？', 'Yes. Choose one service or combine several. We’ll set the scope around your project.', '可以。你可以只选一项，也可以组合多项，我们会按项目安排范围。'],
   ['How do we get started?', '如何开始？', 'Message us on WhatsApp at +60 19-660 9102 with what you need. We’ll ask a few questions, then suggest the next step.', '通过 WhatsApp +60 19-660 9102 告诉我们你的需求，我们会先了解情况，再建议下一步。'],
-  ['What is the minimum order?', '最少要订多少件？', 'Uniform and merchandise orders start from 5 pieces.', '制服与周边 5 件起订。'],
-  ['How long do uniforms and merchandise take?', '制服与周边需要多久？', 'Production usually takes 2 to 4 weeks, which is 10 to 20 working days. Weekends are not counted.', '制作一般需要 2 至 4 个星期，即 10 至 20 个工作日，不包括周末。'],
+  ['What is the minimum order for custom clothing?', '定制衣服最少要订多少件？', 'Uniforms, T-shirts and other custom clothing start from 5 pieces.', '制服、T 恤等衣服定制 5 件起订。'],
+  ['How much does custom clothing cost?', '定制衣服多少钱？', 'The price depends on the quantity. Tell us how many pieces you need on WhatsApp and we’ll quote for your order.', '价钱视数量而定。通过 WhatsApp 告诉我们需要多少件，我们会为你报价。'],
+  ['How long does custom clothing take?', '定制衣服需要多久？', 'Production usually takes 2 to 4 weeks, which is 10 to 20 working days. Weekends are not counted.', '制作一般需要 2 至 4 个星期，即 10 至 20 个工作日，不包括周末。'],
   ['Do you work with businesses outside Johor?', '你们服务柔佛以外的客户吗？', 'Yes. We’re based in Johor, Malaysia and can work with clients in other locations.', '可以。我们位于马来西亚柔佛，也能与其他地区的客户合作。'],
 ];
 
