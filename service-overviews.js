@@ -14,7 +14,7 @@ const stories = {
     sections: [
       ['Uniform Types', '制服类型', 'cards', 'Choose the garment that suits how your team works.', '按团队的工作方式选择合适的服装。', [['Corporate & Workwear', '企业与工作服', 'Corporate uniforms, shirts, polos and aprons.', '企业制服、衬衫、Polo 衫与围裙。'], ['Everyday & Events', '日常与活动', 'Everyday T-shirts, event wear and jackets.', '日常 T 恤、活动服与外套。'], ['Sport & Teamwear', '运动与团队', 'Jerseys, sportswear and team uniforms.', '球衣、运动服与团队服。']]],
       ['Materials and Customisation', '面料与定制', 'materials', 'We help you choose the right feel, fit and finish.', '协助你选择合适的手感、版型与品牌制作方式。', [['Fabric', '面料', 'Cotton, blends and performance fabrics selected for comfort and use.', '根据舒适度与用途，选择棉、混纺或功能面料。'], ['Fit', '版型', 'Regular, relaxed or custom cuts for your team.', '为团队选择常规、宽松或定制裁剪。'], ['Printing', '印刷', 'Screen print, DTF and sublimation, matched to your artwork and garment.', '丝印、DTF 与热升华，按图案与服装搭配。'], ['Embroidery', '刺绣', 'Embroidered logos and patches.', '标志刺绣与布章。']]],
-      ['Our Process', '我们的流程', 'process', 'Three steps, from your first message to finished uniforms. Our studio is in Taman Johor Jaya, Johor Bahru.', '制服订制共三个步骤，从第一次沟通到成品。工作室位于新山 Taman Johor Jaya。', [['Brief & Select', '沟通需求与选款'], ['Design & Confirm', '确认设计、面料与尺码'], ['Produce & Deliver', '制作与交付']]],
+      ['Our Process', '我们的流程', 'process', 'Three steps, from your first message to finished uniforms. Production usually takes 2 to 4 weeks (10 to 20 working days, weekends not counted). Our studio is in Taman Johor Jaya, Johor Bahru.', '制服订制共三个步骤，从第一次沟通到成品。制作一般需要 2 至 4 个星期（10 至 20 个工作日，不包括周末）。工作室位于新山 Taman Johor Jaya。', [['Brief & Select', '沟通需求与选款'], ['Design & Confirm', '确认设计、面料与尺码'], ['Produce & Deliver', '制作与交付']]],
     ],
   },
   merchandise: {
@@ -22,7 +22,7 @@ const stories = {
     sections: [
       ['Product Categories', '产品类别', 'cards', 'Practical items for customers, staff and events.', '适合顾客、员工与活动的实用品牌周边。', [['Apparel & Bags', '服饰、帽子与帆布袋'], ['Drinkware & Lifestyle', '杯具、水瓶与生活用品'], ['Office & Event Essentials', '办公用品与活动周边']]],
       ['Customisation Options', '定制选择', 'feature', 'From a small logo on one item to a full gift set with packaging.', '从单件产品上的小标志，到连同包装的完整礼品套装。', [['Brand Artwork & Placement', '品牌图案与位置'], ['Printing, Engraving & Embroidery', '印刷、雕刻与刺绣'], ['Packaging & Gift Sets', '包装与礼品套装']]],
-      ['Gifts for Teams, Clients and Events', '企业礼品与活动周边', 'uses', 'Common reasons businesses order merchandise.', '企业定制周边的常见用途。', [['Team & Welcome Packs', '员工与迎新礼品'], ['Client Gifts', '客户礼品'], ['Events & Campaigns', '活动与推广周边']]],
+      ['Gifts for Teams, Clients and Events', '企业礼品与活动周边', 'uses', 'Common reasons businesses order merchandise. Production usually takes 2 to 4 weeks (10 to 20 working days, weekends not counted).', '企业定制周边的常见用途。制作一般需要 2 至 4 个星期（10 至 20 个工作日，不包括周末）。', [['Team & Welcome Packs', '员工与迎新礼品'], ['Client Gifts', '客户礼品'], ['Events & Campaigns', '活动与推广周边']]],
     ],
   },
   'marketing-services': {
