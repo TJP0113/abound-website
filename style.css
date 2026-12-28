@@ -1371,3 +1371,21 @@ main p.zh.zh-title { font-size: 17px; }
 .sc-project-link { display: inline-flex; margin: 14px 0 0 22px; }
 .case-links { display: flex; flex-wrap: wrap; gap: 14px 28px; }
 @media (max-width: 700px) { .sc-project-link { margin: 18px 0 0; } }
+
+/* Corner frame: a hairline box with a red handle on each corner. */
+.service-list, .home-reviews-content, .service-card, .contact-details .contact-aside { position: relative; border: 1px solid #c7c5be; }
+:is(.service-list, .home-reviews-content, .service-card, .contact-details .contact-aside)::after {
+  --handle: linear-gradient(var(--accent), var(--accent));
+  content: ''; position: absolute; inset: -5px; z-index: 1; pointer-events: none;
+  background: var(--handle) 0 0, var(--handle) 100% 0, var(--handle) 0 100%, var(--handle) 100% 100%;
+  background-size: 9px 9px; background-repeat: no-repeat;
+}
+.service-list .service-row { padding-inline: clamp(18px, 2.4vw, 36px); }
+.service-list .service-row:last-child { border-bottom: 0; }
+.home-reviews-content { padding: clamp(22px, 2.8vw, 40px); }
+.review-carousel-ready .home-reviews-list { border-top: 0; }
+.review-carousel-ready .home-review { padding-top: 0; }
+.service-card { display: flex; flex-direction: column; }
+.service-card h3, .service-card p { margin-inline: 20px; }
+.service-card p { margin-bottom: 24px; }
+.services-overview-grid { gap: clamp(24px, 2.4vw, 34px); }
