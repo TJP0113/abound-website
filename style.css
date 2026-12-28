@@ -649,8 +649,15 @@ a.card:hover h3 { color: var(--accent-deep); }
 }
 @media (prefers-reduced-motion: reduce) { .title-line > span { animation: none; } }
 
-/* Looks like plain text on purpose: it opens the full-screen company loop. */
+/* Looks like plain text on purpose: it opens the logo in full screen. */
 .show-trigger { min-height: 44px; margin: -14px 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: default; }
+.show { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--grey); cursor: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.show:focus { outline: none; }
+.show.has-hint { cursor: pointer; }
+.show img { width: min(44vw, 120vh); height: auto; }
+.show-hint { position: absolute; left: 50%; bottom: 5vh; margin: 0; padding: 10px 16px; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: 15px; white-space: nowrap; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.show.has-hint .show-hint { opacity: 1; }
+@media (orientation: portrait) { .show img { width: 72vw; } }
 
 /* ---------- Motion ---------- */
 .btn, .header-cta { transition: background .2s ease, color .2s ease, scale .15s ease; }

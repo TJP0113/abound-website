@@ -353,7 +353,8 @@ if (mobileWhatsapp && 'IntersectionObserver' in window) {
   document.querySelectorAll('main .btn[href*="wa.me"], .site-footer').forEach(element => observer.observe(element));
 }
 
-// Hidden in the copyright line: a full-screen company loop for shop and meeting screens.
+// Hidden in the copyright line: the logo in full screen, for shop and meeting screens.
+// An animated version is kept on the claude/showcase-loop branch until the portfolio photos are ready.
 document.querySelector('.show-trigger')?.addEventListener('click', event => {
   const trigger = event.currentTarget;
   if (document.querySelector('.show')) return;
@@ -362,15 +363,27 @@ document.querySelector('.show-trigger')?.addEventListener('click', event => {
   root.tabIndex = -1;
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
-  root.setAttribute('aria-label', 'Abound Creation showcase');
-  root.style.cssText = 'position:fixed;inset:0;z-index:1000;background:#ebebec';
+  root.setAttribute('aria-label', 'Abound Creation logo in full screen');
+  root.innerHTML = '<img src="/abound-logo.png" width="1425" height="525" alt="Abound Creation" /><p class="show-hint">Tap or press Esc to close <span lang="zh-Hans">点一下关闭</span></p>';
   document.body.append(root);
-  let stop = null, closed = false;
+  let closed = false, hintTimer = 0, wakeLock = null;
+  const hint = () => {
+    root.classList.add('has-hint');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => root.classList.remove('has-hint'), 2600);
+  };
+  // Keep a shop or counter screen awake while the logo is up.
+  const stayAwake = () => {
+    if (closed || document.visibilityState !== 'visible') return;
+    navigator.wakeLock?.request('screen').then(lock => { if (closed) lock.release(); else wakeLock = lock; }).catch(() => {});
+  };
   const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
   const close = () => {
     if (closed) return;
     closed = true;
-    stop?.();
+    clearTimeout(hintTimer);
+    wakeLock?.release().catch(() => {});
+    document.removeEventListener('visibilitychange', stayAwake);
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(name => document.removeEventListener(name, onFullscreen));
     document.removeEventListener('keydown', onKey);
     if (fullscreenElement()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
@@ -383,15 +396,14 @@ document.querySelector('.show-trigger')?.addEventListener('click', event => {
   const onKey = keyEvent => { if (keyEvent.key === 'Escape') close(); };
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(name => document.addEventListener(name, onFullscreen));
   document.addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', stayAwake);
+  root.addEventListener('pointermove', hint);
   root.addEventListener('click', close);
   app.inert = true;
   document.documentElement.style.overflow = 'hidden';
   root.focus({ preventScroll: true });
-  // Must be asked for during the click. Phones that refuse it still get the loop over the whole page.
+  // Must be asked for during the click. Phones that refuse it still get the logo over the whole page.
   (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root)?.catch?.(() => {});
-  import('./showcase.js').then(({ startShowcase }) => {
-    if (closed) return;
-    root.style.cssText = '';
-    stop = startShowcase(root, { reducedMotion: motionPreference.matches });
-  }).catch(close);
+  stayAwake();
+  hint();
 });
