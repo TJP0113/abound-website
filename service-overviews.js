@@ -10,12 +10,11 @@ const stories = {
     ],
   },
   uniform: {
-    intro: ['When your team walks in, people should know which company they are from. Corporate uniforms and T-shirt printing, with your logo printed or embroidered, from 5 pieces.', '让团队一出现，就看得出是同一家公司。企业制服与 T 恤印刷，印刷或刺绣你的标志，5 件起订。'],
-    closing: ['Tell us what your<br /><b>team needs</b>', '告诉我们款式和大概件数，其他的在 WhatsApp 跟你谈'],
+    intro: ['Corporate uniforms and T-shirt printing. Polos, T-shirts, shirts, aprons, jackets and jerseys, printed or embroidered with your logo.', '企业制服与 T 恤印刷。Polo 衫、T 恤、衬衫、围裙、外套与球衣，印刷或刺绣你的标志。'],
     sections: [
-      ['Uniform Types', '制服类型', 'cards', 'Start with where your team works: at a counter, on site, at an event or on the field.', '先看团队在哪里工作：门市、工地、活动现场，还是球场。', [['Corporate & Workwear', '企业与工作服', 'Polos and shirts for meeting customers, aprons for the counter and kitchen.', '见顾客穿 Polo 衫或衬衫，柜台与厨房配围裙。'], ['Everyday & Events', '日常与活动', 'T-shirts for daily wear and events, jackets for outdoor work and air-conditioned offices.', '日常与活动穿 T 恤，户外或冷气房加外套。'], ['Sport & Teamwear', '运动与团队', 'Jerseys and sportswear in your team’s own colours and design.', '球衣与运动服，用自己队伍的颜色与设计。']]],
-      ['Materials and Customisation', '面料与定制', 'materials', 'The right choice depends on your logo, the garment and how many you need. Here is where we start.', '怎么选，要看你的标志、服装和件数。我们会从这几点开始考虑。', [['Fabric', '面料', 'Microfiber, cotton, Lycra and more. Microfiber is light and dries fast, cotton is soft, and Lycra stretches as you move.', 'Microfiber、棉（Cotton）、Lycra 等多种面料。Microfiber 轻薄快干，棉质柔软，Lycra 有弹性、活动方便。'], ['Fit', '版型', 'Regular looks neat at the counter. Relaxed gives more room to lift, bend and move.', '常规版型看起来整齐，适合门市；宽松版型活动方便，适合需要搬动的工作。'], ['Printing', '印刷', 'Screen print, DTF, sublimation and more. You are free to choose the one that suits your quantity.', '丝印、DTF 与热升华等多种印刷方式，可以按数量自由选择。'], ['Embroidery', '刺绣', 'Best for small logos on polos and jackets. It has a raised, textured look and washes well.', '适合 Polo 衫和外套上的小标志，有立体质感，也耐洗。']]],
-      ['Our Process', '我们的流程', 'process', 'You talk to our studio in Taman Johor Jaya, Johor Bahru, from the first message to the finished uniforms. Orders start from 5 pieces, and the price depends on the quantity. Production usually takes 2 to 4 weeks (10 to 20 working days, weekends not counted).', '从第一次沟通到成品，都由我们新山 Taman Johor Jaya 的工作室跟进。5 件起订，价钱视数量而定。制作一般需要 2 至 4 个星期（10 至 20 个工作日，不包括周末）。', [['Brief & Select', '沟通需求与选款'], ['Design & Confirm', '确认设计、面料与尺码'], ['Produce & Deliver', '制作与交付']]],
+      ['Uniform Types', '制服类型', 'cards', 'Choose the garment that suits how your team works.', '按团队的工作方式选择合适的服装。', [['Corporate & Workwear', '企业与工作服', 'Corporate uniforms, shirts, polos and aprons.', '企业制服、衬衫、Polo 衫与围裙。'], ['Everyday & Events', '日常与活动', 'Everyday T-shirts, event wear and jackets.', '日常 T 恤、活动服与外套。'], ['Sport & Teamwear', '运动与团队', 'Jerseys, sportswear and team uniforms.', '球衣、运动服与团队服。']]],
+      ['Materials and Customisation', '面料与定制', 'materials', 'We help you choose the right feel, fit and finish.', '协助你选择合适的手感、版型与品牌制作方式。', [['Fabric', '面料', 'Microfiber, cotton, Lycra and other fabrics, selected for comfort and use.', '根据舒适度与用途，选择 Microfiber、棉、Lycra 等面料。'], ['Fit', '版型', 'Regular, relaxed or custom cuts for your team.', '为团队选择常规、宽松或定制裁剪。'], ['Printing', '印刷', 'Screen print, DTF and sublimation, matched to your artwork and garment.', '丝印、DTF 与热升华，按图案与服装搭配。'], ['Embroidery', '刺绣', 'Embroidered logos and patches.', '标志刺绣与布章。']]],
+      ['Our Process', '我们的流程', 'process', 'Three steps, from your first message to finished uniforms. Orders start from 5 pieces, and the price depends on the quantity. Production usually takes 2 to 4 weeks (10 to 20 working days, weekends not counted). Our studio is in Taman Johor Jaya, Johor Bahru.', '制服订制共三个步骤，从第一次沟通到成品。5 件起订，价钱视数量而定。制作一般需要 2 至 4 个星期（10 至 20 个工作日，不包括周末）。工作室位于新山 Taman Johor Jaya。', [['Brief & Select', '沟通需求与选款'], ['Design & Confirm', '确认设计、面料与尺码'], ['Produce & Deliver', '制作与交付']]],
     ],
   },
   merchandise: {
@@ -107,9 +106,6 @@ const professionalNotes = {
 
 // The last word of a section title carries the weight.
 const weighted = heading => heading.replace(/^(.*\s)?(\S+)$/, (_, start = '', last) => `${start}<b>${last}</b>`);
-
-// Each service can end with its own invitation; the others use the site-wide one.
-export const serviceClosing = slug => stories[slug].closing;
 
 export function renderServiceOverview(service, { pageHero, photo, title, titleRow, section, columns, columnSizes, whatsapp, textLink, zh, project }) {
   const story = stories[service.slug];

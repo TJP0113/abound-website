@@ -2,7 +2,7 @@ import { portfolioProjects, portfolioFilters, matchesPortfolioCategory } from '.
 import { getFeaturedReviews, googleReviewProfile } from './src/data/google-reviews.js';
 import { imageMap, imagePath, serviceImageKeys, imageAlt, imageFocus } from './src/data/image-map.js';
 import { responsiveImage } from './images.js';
-import { renderServiceOverview, serviceClosing } from './service-overviews.js';
+import { renderServiceOverview } from './service-overviews.js';
 
 const projects = portfolioProjects.map(project => ({
   ...project,
@@ -57,6 +57,21 @@ const link = (label, href, extra = '') => `<a href="${href}" ${extra}>${label}</
 const arrowIcon = '<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>';
 const arrow = '<span class="link-arrow" aria-hidden="true">' + arrowIcon + '</span>';
 const flatArrow = direction => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${direction === 'left' ? 'M20 12H4m6-6-6 6 6 6' : 'M4 12h16m-6-6 6 6-6 6'}"/></svg>`;
+
+// WhatsApp opens with a first line about the page the customer is on; they can edit it before sending.
+const enquiries = {
+  '/services/branding': ['branding and logo design', '品牌与标志设计'],
+  '/services/uniform': ['custom uniforms', '制服定制'],
+  '/services/graphic': ['graphic design', '平面设计'],
+  '/services/merchandise': ['custom merchandise', '周边定制'],
+  '/services/photo-videography': ['photography and video', '摄影与影片'],
+  '/services/marketing-services': ['social media and marketing', '社交媒体与营销'],
+};
+const withEnquiry = (html, servicePath) => {
+  const [en, cn] = enquiries[servicePath] || ['your services', '你们的服务'];
+  const text = encodeURIComponent(`Hi Abound Creation, I would like to ask about ${en}.\n你好，我想询问${cn}。`);
+  return html.replace(/href="(https:\/\/wa\.me\/\d+)"/g, `href="$1?text=${text}"`);
+};
 
 export function renderPage(pathname) {
 const path = pathname.replace(/\/$/, '') || '/';
@@ -168,8 +183,8 @@ function pageHero(label, heading, en, cn, extra = '', after = '') {
   return `<section class="sec grey page-hero"><div class="page-hero-grid">${title(label, heading, { tag: 'h1' })}<div class="page-hero-copy"><p>${en}</p><p lang="zh-Hans">${cn}</p>${extra}</div></div>${after}</section>`;
 }
 
-function closing([heading, headingZh] = ['Let’s make your<br /><b>brand add up</b>', '让你的品牌更完整']) {
-  return `<section class="sec grey closing"><div class="title"><h2>${heading}</h2><p class="closing-zh" lang="zh-Hans">${headingZh}</p></div>${whatsapp}</section>`;
+function closing() {
+  return `<section class="sec grey closing"><div class="title"><h2>Let’s make your<br /><b>brand add up</b></h2><p class="closing-zh" lang="zh-Hans">让你的品牌更完整</p></div>${whatsapp}</section>`;
 }
 
 const projectMeta = project => `<span>${project.categoryLabel} <span lang="zh-Hans">${project.categories.map(key => categoryZh[key]).join('、')}</span></span>${project.sample ? '<span>Sample image <span lang="zh-Hans">示范图片</span></span>' : ''}`;
@@ -281,7 +296,7 @@ function about() {
 
 function serviceDetailPage(service) {
   const project = projects.find(item => !item.sample && item.services.includes(`/services/${service.slug}`));
-  return `${nav()}<main id="top" tabindex="-1">${renderServiceOverview(service, { pageHero, photo, title, titleRow, section, columns, columnSizes, whatsapp, textLink, zh, project })}${closing(serviceClosing(service.slug))}</main>${footer()}`;
+  return `${nav()}<main id="top" tabindex="-1">${renderServiceOverview(service, { pageHero, photo, title, titleRow, section, columns, columnSizes, whatsapp, textLink, zh, project })}${closing()}</main>${footer()}`;
 }
 
 function servicesPage() {
@@ -355,5 +370,5 @@ else if (path === '/portfolio' || path === '/work') content = portfolio();
 else if (isHome) content = home();
 else content = notFound();
 
-return content;
+return withEnquiry(content, currentProject ? currentProject.services[0] : path);
 }
