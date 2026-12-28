@@ -92,7 +92,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 const header = document.querySelector('.site-header');
 let headerFrame = false;
 const updateHeader = () => {
-  header.classList.toggle('is-compressed', window.scrollY > 64);
+  header.classList.toggle('is-compressed', window.scrollY > 8);
   headerFrame = false;
 };
 window.addEventListener('scroll', () => {
