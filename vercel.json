@@ -164,6 +164,24 @@
       "dest": "/portfolio/professional-auto-detailing-shop/index.html"
     },
     {
+      "src": "^/work/johindah-malim-polo-uniforms/?$",
+      "headers": {
+        "Location": "/portfolio/johindah-malim-polo-uniforms"
+      },
+      "status": 308
+    },
+    {
+      "src": "^/portfolio/johindah-malim-polo-uniforms/(?:index\\.html)?$",
+      "headers": {
+        "Location": "/portfolio/johindah-malim-polo-uniforms"
+      },
+      "status": 308
+    },
+    {
+      "src": "^/portfolio/johindah-malim-polo-uniforms$",
+      "dest": "/portfolio/johindah-malim-polo-uniforms/index.html"
+    },
+    {
       "src": "^/work/more-than-a-brand/?$",
       "headers": {
         "Location": "/portfolio/more-than-a-brand"

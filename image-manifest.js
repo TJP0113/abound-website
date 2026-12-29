@@ -376,6 +376,54 @@ export const imageManifest = {
       }
     ]
   },
+  "/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp": {
+    "width": 1280,
+    "height": 853,
+    "default": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover-1200.webp",
+    "variants": [
+      {
+        "src": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover-1280.webp",
+        "width": 1280
+      }
+    ],
+    "share": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover-share.jpg"
+  },
+  "/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01.webp": {
+    "width": 1280,
+    "height": 853,
+    "default": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01-1200.webp",
+    "variants": [
+      {
+        "src": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01-1280.webp",
+        "width": 1280
+      }
+    ],
+    "share": "/optimized/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01-share.jpg"
+  },
   "/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-cover.webp": {
     "width": 1536,
     "height": 1024,

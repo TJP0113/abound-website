@@ -115,6 +115,56 @@ Client, year and location are shown only when supplied; unknown project facts re
 - Usage: Case Study detail image
 - Responsive notes: Full content-width visual; eager/high priority. Separate from thumbnail for future replacement.
 
+## Johindah Malim Polo Uniforms
+
+- Slug: `johindah-malim-polo-uniforms`
+- Previous URL aliases: None
+- Client: Johindah Malim
+- Year: Not supplied
+- Location: Not supplied
+- Categories: Uniforms (`uniforms`)
+- Category label: Uniforms
+- Description: Black polo uniforms for Johindah Malim, with the logo in gold on the chest and white lettering on the sleeve.
+- Portfolio grid: cover, position 2; also in the Home work row; also related-project cards.
+- Case Study: `/portfolio/johindah-malim-polo-uniforms`; renders images in array order in the existing full-width figure style.
+- Optional service links: /services/uniform (data only; no new visible service panel).
+
+### johindah-malim-polo-uniforms-cover.webp
+
+- Current image: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp`
+- Reserved destination: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp`
+- Purpose: Project preview
+- Alt: Person wearing a black polo with the Johindah Malim logo in gold on the chest
+- Recommended aspect ratio: 3:2
+- Recommended dimensions: 1800 × 1200
+- Fit / crop: cover; Centered crop; keep important subject within central safe area.
+- Usage: Portfolio grid, selected Home Featured Work and related project cards
+- Responsive notes: Shared by Portfolio grid and Home Featured Work where selected; hover scale 1.03.
+
+### johindah-malim-polo-uniforms-cover.webp
+
+- Current image: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp`
+- Reserved destination: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp`
+- Purpose: Project preview
+- Alt: Person wearing a black polo with the Johindah Malim logo in gold on the chest
+- Recommended aspect ratio: 3:2
+- Recommended dimensions: 1800 × 1200
+- Fit / crop: cover; Centered crop; keep important subject within central safe area.
+- Usage: Case Study detail image
+- Responsive notes: Shared by Portfolio grid and Home Featured Work where selected; hover scale 1.03.
+
+### johindah-malim-polo-uniforms-detail-01.webp
+
+- Current image: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01.webp`
+- Reserved destination: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01.webp`
+- Purpose: Project feature visual
+- Alt: Front and back of a black Johindah Malim polo with a gold logo on the chest
+- Recommended aspect ratio: Natural image ratio; 3:2 recommended for future photography
+- Recommended dimensions: 2400 × 1600
+- Fit / crop: cover; Top aligned; natural height capped at 900px. Tall assets can be clipped.
+- Usage: Case Study detail image
+- Responsive notes: Full content-width visual; eager/high priority. Separate from thumbnail for future replacement.
+
 ## More Than a Brand
 
 - Slug: `more-than-a-brand`
@@ -125,7 +175,7 @@ Client, year and location are shown only when supplied; unknown project facts re
 - Categories: Branding (`branding`)
 - Category label: Branding
 - Description: Sample image showing colour swatch cards. Not a client project.
-- Portfolio grid: cover, position 2; also in the Home work row; also related-project cards.
+- Portfolio grid: cover, position 3; also in the Home work row; also related-project cards.
 - Case Study: `/portfolio/more-than-a-brand`; renders images in array order in the existing full-width figure style.
 - Optional service links: /services/branding (data only; no new visible service panel).
 
@@ -163,7 +213,7 @@ Client, year and location are shown only when supplied; unknown project facts re
 - Categories: Merchandise (`merchandise`)
 - Category label: Merchandise
 - Description: Sample image showing a canvas tote bag and small goods. Not a client project.
-- Portfolio grid: cover, position 3; also in the Home work row; also related-project cards.
+- Portfolio grid: cover, position 4; also in the Home work row; also related-project cards.
 - Case Study: `/portfolio/everyday-objects`; renders images in array order in the existing full-width figure style.
 - Optional service links: /services/merchandise (data only; no new visible service panel).
 

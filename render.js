@@ -324,7 +324,7 @@ const serviceLinkLabel = href => `Our ${services.find(service => `/services/${se
 function projectPage(project) {
   const facts = [['Client', '客户', project.client], ['Service', '服务', project.categoryLabel], ['Location', '地点', project.location], ['Year', '年份', project.year]].filter(fact => fact[2]);
   const [first, ...rest] = project.images;
-  const figure = (entry, options) => `<figure class="case-image">${photo(imagePath(entry), { alt: entry.alt || project.alt, focus: entry.focus || imageFocus[imagePath(entry)], ...options })}</figure>`;
+  const figure = (entry, options) => `<figure class="case-image">${photo(imagePath(entry), { alt: entry.alt || project.alt, focus: entry.pageFocus || entry.focus || imageFocus[imagePath(entry)], ...options })}</figure>`;
   const story = project.story || [project.title, categoryZh[project.categories[0]], project.description, project.descriptionZh || ''];
   return `
     ${nav()}<main id="top" tabindex="-1">

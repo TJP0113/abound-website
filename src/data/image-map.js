@@ -31,6 +31,9 @@ export const imageFocus = {
   '/visuals/posting-03.jpg': '50% 45%',
   '/visuals/tee.jpg': '50% 40%',
   [teamPhoto]: '50% 24%',
+  '/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp': '50% 20%',
+  // Beside another photo only the front of the polo fits.
+  '/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01.webp': '25% 50%',
 };
 
 const serviceSlot = (folder, section, filename, source, purpose, profile) =>

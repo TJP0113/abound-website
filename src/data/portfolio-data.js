@@ -45,6 +45,23 @@ export const portfolioProjects = [
     },
   },
   {
+    slug: 'johindah-malim-polo-uniforms', title: 'Johindah Malim Polo Uniforms', year: null,
+    categories: ['uniforms'], categoryLabel: 'Uniforms',
+    cover: asset('uniforms', 'johindah-malim-polo-uniforms', 'cover', '/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp', 'Person wearing a black polo with the Johindah Malim logo in gold on the chest'),
+    images: [
+      asset('uniforms', 'johindah-malim-polo-uniforms', 'cover', '/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp', 'Person wearing a black polo with the Johindah Malim logo in gold on the chest'),
+      { ...asset('uniforms', 'johindah-malim-polo-uniforms', 'detail-01', '/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01.webp', 'Front and back of a black Johindah Malim polo with a gold logo on the chest'), pageFocus: '45% 50%' },
+    ],
+    services: ['/services/uniform'], client: 'Johindah Malim', location: null,
+    description: 'Black polo uniforms for Johindah Malim, with the logo in gold on the chest and white lettering on the sleeve.',
+    descriptionZh: '为 Johindah Malim 定制的黑色 Polo 制服，胸前是金色标志，袖子上有白色字样。',
+    story: ['Gold on black, down to the buttons.', '黑底金标，连纽扣也配色', 'The gold logo stands out on the black fabric. Light buttons pick up the same warm tone, and the back is left plain.', '金色标志在黑色布料上很清楚，浅色纽扣呼应同一个暖色调，背面保持简洁。'],
+    seo: {
+      title: 'Johindah Malim Polo Uniforms 制服作品 | Abound Creation',
+      description: 'Black polo uniforms with a gold chest logo, made for Johindah Malim by Abound Creation in Johor Bahru. 为 Johindah Malim 定制的黑色 Polo 制服。',
+    },
+  },
+  {
     slug: 'more-than-a-brand', title: 'More Than a Brand', year: null,
     // Placeholder image, not studio work. Remove `sample` once real work replaces it.
     sample: true,

@@ -62,7 +62,7 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 - Texture is enabled on Home statement/CTA only; photo overlay on About Hero only.
   All service backgrounds remain clean.
 
-## Slot inventory (48 independent asset entries)
+## Slot inventory (51 independent asset entries)
 
 ### home — Hero — home-hero-01.webp
 
@@ -442,6 +442,39 @@ See PORTFOLIO-GUIDE.md for project categories, route generation and multi-catego
 
 - Target: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03.webp`
 - Current source: `/images/portfolio/uniforms/professional-auto-detailing-shop/professional-auto-detailing-shop-detail-03.webp` (approved file at target path)
+- Purpose: Project feature visual
+- Recommended ratio: Natural image ratio; 3:2 recommended for future photography
+- Recommended dimensions: 2400 × 1600
+- Fit / crop: cover; Top aligned; natural height capped at 900px. Tall assets can be clipped.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Full content-width visual; eager/high priority. Separate from thumbnail for future replacement.
+
+### portfolio/uniforms/johindah-malim-polo-uniforms — Portfolio grid / Home Featured Work — johindah-malim-polo-uniforms-cover.webp
+
+- Target: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp`
+- Current source: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp` (approved file at target path)
+- Purpose: Project preview
+- Recommended ratio: 3:2
+- Recommended dimensions: 1800 × 1200
+- Fit / crop: cover; Centered crop; keep important subject within central safe area.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Shared by Portfolio grid and Home Featured Work where selected; hover scale 1.03.
+
+### portfolio/uniforms/johindah-malim-polo-uniforms — Portfolio grid / Home Featured Work — johindah-malim-polo-uniforms-cover.webp
+
+- Target: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp`
+- Current source: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-cover.webp` (approved file at target path)
+- Purpose: Project preview
+- Recommended ratio: 3:2
+- Recommended dimensions: 1800 × 1200
+- Fit / crop: cover; Centered crop; keep important subject within central safe area.
+- Grayscale / multiply / opacity: None
+- Desktop / mobile: Shared by Portfolio grid and Home Featured Work where selected; hover scale 1.03.
+
+### portfolio/uniforms/johindah-malim-polo-uniforms — Project detail — johindah-malim-polo-uniforms-detail-01.webp
+
+- Target: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01.webp`
+- Current source: `/images/portfolio/uniforms/johindah-malim-polo-uniforms/johindah-malim-polo-uniforms-detail-01.webp` (approved file at target path)
 - Purpose: Project feature visual
 - Recommended ratio: Natural image ratio; 3:2 recommended for future photography
 - Recommended dimensions: 2400 × 1600
