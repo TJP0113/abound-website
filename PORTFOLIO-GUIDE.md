@@ -175,7 +175,7 @@ Client, year and location are shown only when supplied; unknown project facts re
 - Categories: Branding (`branding`)
 - Category label: Branding
 - Description: Sample image showing colour swatch cards. Not a client project.
-- Portfolio grid: cover, position 3; also in the Home work row; also related-project cards.
+- Portfolio grid: cover, position 3; sample image, so not on Home; also related-project cards.
 - Case Study: `/portfolio/more-than-a-brand`; renders images in array order in the existing full-width figure style.
 - Optional service links: /services/branding (data only; no new visible service panel).
 
@@ -213,7 +213,7 @@ Client, year and location are shown only when supplied; unknown project facts re
 - Categories: Merchandise (`merchandise`)
 - Category label: Merchandise
 - Description: Sample image showing a canvas tote bag and small goods. Not a client project.
-- Portfolio grid: cover, position 4; also in the Home work row; also related-project cards.
+- Portfolio grid: cover, position 4; sample image, so not on Home; also related-project cards.
 - Case Study: `/portfolio/everyday-objects`; renders images in array order in the existing full-width figure style.
 - Optional service links: /services/merchandise (data only; no new visible service panel).
 

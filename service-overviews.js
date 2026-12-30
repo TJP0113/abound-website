@@ -2,6 +2,7 @@ import { imageMap, imagePath, serviceImageKeys, imageAlt } from './src/data/imag
 // Concise bilingual service stories; imagery remains replaceable demo content.
 const stories = {
   branding: {
+    pair: [0, 2],
     intro: ['We are a branding and creative studio. From the logo to the guidelines, we give your brand one look.', '从标志到使用规范，为品牌建立统一的形象。'],
     sections: [
       ['Brand Foundation', '品牌基础', 'direction', 'We agree on what your brand stands for and how it should look before we draw the logo.', '设计标志之前，先确定品牌的理念与视觉方向。', [['Brand Direction', '品牌方向'], ['Moodboard & Concept', '情绪板与概念']]],
@@ -26,6 +27,7 @@ const stories = {
     ],
   },
   'marketing-services': {
+    pair: [0, 1],
     intro: ['Content planning, social media design, copywriting, short videos and ad creative.', '内容规划、社交设计、文案、短视频与广告素材。'],
     sections: [
       ['What We Do', '我们提供什么', 'list', 'We plan the content, then design, write and film it.', '先规划内容，再完成设计、文案与拍摄。', [['Content Planning', '内容规划'], ['Social Design, Copy & Short Video', '社交设计、文案与短视频'], ['Campaign & Advertising Creative', '活动与广告创意素材']]],
@@ -122,11 +124,16 @@ export function renderServiceOverview(service, { pageHero, photo, title, titleRo
     if (layout === 'photo-types') return split(slots.types, items);
     return columns(items, { ordered: layout === 'process' });
   };
-  const sections = story.sections.map(([name, nameZh, layout, en, cn, items]) => ({ grey: layout === 'materials', html: titleRow(nameZh, weighted(name), en, cn) + body(layout, items) }));
+  // Two short text sections can share one row; the pair takes the place of the first.
+  const half = ([name, nameZh, , en, cn, items]) => `<div>${title(nameZh, weighted(name))}<p>${en}</p><p lang="zh-Hans">${cn}</p><ul class="pair-list">${items.map(([item, itemZh]) => `<li><h3>${item}</h3>${zh(itemZh)}</li>`).join('')}</ul></div>`;
+  const paired = (story.pair || []).map(index => story.sections[index]);
+  const single = story.sections.filter(entry => !paired.includes(entry));
+  const sections = single.map(([name, nameZh, layout, en, cn, items]) => ({ grey: layout === 'materials', html: titleRow(nameZh, weighted(name), en, cn) + body(layout, items) }));
+  if (paired.length) sections.unshift({ html: `<div class="pair">${paired.map(half).join('')}</div>` });
   if (notes) sections.splice(1, 0, { grey: true, html: title('专业考量', 'Our <b>expertise</b>') + columns(notes.expertise) });
   const link = project ? textLink(`See our ${project.categoryLabel.toLowerCase().replace(/s$/, '')} work`, `/portfolio/${project.slug}`) : '';
   return pageHero(headingZh, heading, ...story.intro, `<div class="hero-actions">${whatsapp}${link}</div>`)
-    + `<div class="wide-photo">${photo(imagePath(slots.hero), { alt: imageAlt[imagePath(slots.hero)], sizes: '100vw', loading: 'eager', priority: 'high' })}</div>`
+    + `<div class="wide-photo${service.slug === 'marketing-services' ? ' is-banner' : ''}">${photo(imagePath(slots.hero), { alt: imageAlt[imagePath(slots.hero)], sizes: '100vw', loading: 'eager', priority: 'high' })}</div>`
     // Neighbouring white sections share one gap instead of stacking two.
     + sections.map(({ grey, html }, index) => section(html, grey ? 'grey' : index && !sections[index - 1].grey ? 'follows' : '')).join('');
 }

@@ -183,11 +183,23 @@ function pageHero(label, heading, en, cn, extra = '', after = '') {
   return `<section class="sec grey page-hero"><div class="page-hero-grid">${title(label, heading, { tag: 'h1' })}<div class="page-hero-copy"><p>${en}</p><p lang="zh-Hans">${cn}</p>${extra}</div></div>${after}</section>`;
 }
 
+// Framed grid of links to the services; the featured cell is dark until another is pointed at.
+const serviceCell = service => ({ href: `/services/${service.slug}`, name: service.title, nameZh: service.titleZh, featured: service.slug === 'uniform' });
+const serviceCells = cells => `<div class="service-cells frame">${cells.map(cell => `<a href="${cell.href}"${cell.featured ? ' class="is-featured"' : ''}><h3>${cell.name}${zh(cell.nameZh)}</h3>${arrow}</a>`).join('')}</div>`;
+
+// Five other services plus the overview, so the grid stays full in both six and two columns.
+function otherServices(current) {
+  const others = services.filter(service => service !== current).map(service => ({ ...serviceCell(service), featured: false }));
+  return section(title('其他服务', 'Our other <b>services</b>') + serviceCells([...others, { href: '/services', name: 'All services', nameZh: '所有服务' }]), 'follows other-services');
+}
+
 function closing() {
   return `<section class="sec grey closing"><div class="title"><h2>Let’s make your<br /><b>brand add up</b></h2><p class="closing-zh" lang="zh-Hans">让你的品牌更完整</p></div>${whatsapp}</section>`;
 }
 
 const projectMeta = project => `<span>${project.categoryLabel} <span lang="zh-Hans">${project.categories.map(key => categoryZh[key]).join('、')}</span></span>${project.sample ? '<span>Sample image <span lang="zh-Hans">示范图片</span></span>' : ''}`;
+// Home shows client work only; sample images stay on the portfolio page.
+const realProjects = projects.filter(project => !project.sample);
 const projectName = project => project.client || project.title;
 
 function projectCard(project, { heading = 'h3', sizes }) {
@@ -249,10 +261,10 @@ function home() {
 
       ${section(`<div class="services-intro"><div>${title('我们做什么', 'Everything<br />your brand needs<br />to <b>show up</b>')}<p class="lead">Order one service or combine several. One studio looks after them all.${zh('可单选一项，也可组合多项，由同一间工作室负责。')}</p>${textLink('View all services', '/services')}</div>
           <div class="services-photo">${photo(imagePath(imageMap.home.services), { sizes: columnSizes(.41) })}</div></div>
-        <div class="service-cells frame">${services.map(service => `<a href="/services/${service.slug}"${service.slug === 'uniform' ? ' class="is-featured"' : ''}><h3>${service.title}${zh(service.titleZh)}</h3>${arrow}</a>`).join('')}</div>`)}
+        ${serviceCells(services.map(serviceCell))}`)}
 
       ${section(`<div class="title-row">${title('精选作品', 'One idea,<br /><b>many expressions</b>', { id: 'work-title' })}${textLink('View all projects', '/portfolio')}</div>
-        <div class="work-scroller" data-scroller><div class="work-track" data-scroller-track>${projects.map(project => projectCard(project, { sizes: columnSizes(.42, '78vw') })).join('')}</div>
+        <div class="work-scroller${realProjects.length < 3 ? ' is-pair' : ''}" data-scroller><div class="work-track" data-scroller-track>${realProjects.map(project => projectCard(project, { sizes: columnSizes(.5, '78vw') })).join('')}</div>
         <button class="work-next" type="button" aria-label="Show more projects" data-scroller-next hidden>${flatArrow('right')}</button></div>`, 'follows', 'aria-labelledby="work-title"')}
 
       ${section(`${titleRow('我们的客户', 'Our <b>clients</b>', 'We’re proud to work alongside people building something meaningful.', '很荣幸与用心经营事业的客户同行。')}
@@ -296,7 +308,7 @@ function about() {
 
 function serviceDetailPage(service) {
   const project = projects.find(item => !item.sample && item.services.includes(`/services/${service.slug}`));
-  return `${nav()}<main id="top" tabindex="-1">${renderServiceOverview(service, { pageHero, photo, title, titleRow, section, columns, columnSizes, whatsapp, textLink, zh, project })}${closing()}</main>${footer()}`;
+  return `${nav()}<main id="top" tabindex="-1">${renderServiceOverview(service, { pageHero, photo, title, titleRow, section, columns, columnSizes, whatsapp, textLink, zh, project })}${otherServices(service)}${closing()}</main>${footer()}`;
 }
 
 function servicesPage() {

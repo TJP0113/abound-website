@@ -398,6 +398,12 @@ a.card:hover h3 { color: var(--accent-deep); }
 .work-track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .work-track.is-dragging a { cursor: grabbing; }
 @media (hover: hover) and (pointer: fine) { .work-track:not(.is-dragging) { cursor: grab; } }
+@media (min-width: 701px) {
+  .work-scroller.is-pair { margin-right: 0; }
+  .is-pair .work-track { padding-right: 0; }
+  .is-pair .project-card { flex: 1 1 0; min-width: 0; }
+  .is-pair .project-image { height: auto; aspect-ratio: 4 / 3; }
+}
 .project-image { overflow: hidden; background: var(--grey); }
 .project-card h3 { margin-top: 18px; }
 .project-card p, .project-head p { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 16px; color: var(--muted); }
@@ -454,6 +460,15 @@ a.card:hover h3 { color: var(--accent-deep); }
 
 .split { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 80px); align-items: center; margin-top: clamp(40px, 4.4vw, 72px); }
 .split-photo { aspect-ratio: 4 / 3; background: var(--grey); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(56px, 8vw, 132px); }
+.pair > div { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
+.pair > div > p { margin-top: 24px; color: #3c3c3e; }
+.pair > div > p + p { margin-top: 6px; }
+.pair-list { margin-top: 32px !important; border-top: 1px solid #c4c4c6; }
+.pair-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; padding: 18px 0; border-bottom: 1px solid #c4c4c6; }
+.pair-list .zh { margin: 0; }
+/* This banner carries a line of text, so wide screens show it whole; phones crop to the pattern. */
+@media (min-width: 701px) { .wide-photo.is-banner { height: auto; aspect-ratio: 3546 / 1313; } }
 .split .cols { --n: 1; gap: 0; margin-top: 0 !important; padding: 0 !important; }
 .split .cols li { padding: 22px 0; border-bottom: 1px solid #c4c4c6; }
 
@@ -579,6 +594,10 @@ a.card:hover h3 { color: var(--accent-deep); }
   .cols { --n: 1; gap: 28px; }
   .cols-4:not(ol), .home-about .cols, .cols-5 { --n: 2; gap: 28px 18px; }
   .split .cols { --n: 1; }
+  .pair { display: block; }
+  .pair > div { display: block; }
+  .pair > div + div { margin-top: 64px; }
+  .pair-list li { display: block; padding: 14px 0; }
   .step { margin-bottom: 8px; }
   .cards { grid-template-columns: 1fr; gap: 28px; }
   .card h3 { margin-inline: 18px; } .card p { margin-inline: 18px; }
@@ -634,7 +653,9 @@ a.card:hover h3 { color: var(--accent-deep); }
   .about-split { display: flex; flex-direction: column-reverse; gap: 40px; }
   .about-split-copy { padding: 0 20px 0 36px; align-self: stretch; }
   .about-split-copy > .title + p { margin-top: 20px; }
-  .connect { grid-template-columns: 1fr; gap: 28px; }
+  /* The photo stays under the header while the four choices scroll, so every tap shows its change. */
+  .connect { display: flex; flex-direction: column; gap: 20px; }
+  .connect-photos { order: -1; position: sticky; top: var(--bar, 68px); z-index: 1; flex: none; min-height: 0; height: 230px; }
   .connect li { grid-template-columns: 1fr; gap: 2px; padding: 10px 0 14px; }
   .stairs { display: block; margin-top: 36px !important; }
   .stairs li { min-height: 0; padding: 0 0 34px 22px; border-top: 0; }
@@ -686,4 +707,21 @@ a.card:hover h3 { color: var(--accent-deep); }
   ::view-transition-group(root), ::view-transition-group(site-header) { animation-duration: .22s; }
   ::view-transition-group(site-header) { z-index: 10; }
   ::view-transition-old(project-photo), ::view-transition-new(project-photo) { height: 100%; object-fit: cover; overflow: clip; }
+}
+
+/* Mobile footer: same left edge as the page, with socials and hours in the space beside the services. */
+@media (max-width: 700px) {
+  .site-footer { padding-left: var(--side); padding-right: var(--side-end); }
+  .footer-top { gap: 20px 18px; grid-template-rows: auto auto 1fr auto; }
+  .footer-reach { display: contents; }
+  .footer-services { grid-column: 2; grid-row: 2 / 4; }
+  .footer-socials { grid-column: 1; grid-row: 3; }
+  .footer-contact { grid-column: 1 / -1; grid-row: 4; }
+  .footer-contact h2, .footer-nav h2, .footer-socials h2 { margin-bottom: 6px; }
+  .footer-bottom { margin-top: 16px; }
+}
+@media (max-width: 700px) {
+  /* The logo file has clear space around it; pull it back to the text edge. */
+  .footer-mark { margin-left: -9px; }
+  .card h3 .zh { display: block; margin: 2px 0 0; }
 }

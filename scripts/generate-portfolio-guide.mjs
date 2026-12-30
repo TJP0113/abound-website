@@ -12,7 +12,7 @@ const records = portfolioProjects.map((project, index) => `## ${project.title}
 - Categories: ${project.categories.map(key => `${portfolioCategories.find(category => category.key === key).label} (\`${key}\`)`).join(', ')}
 - Category label: ${project.categoryLabel}
 - Description: ${project.description || 'Not supplied'}
-- Portfolio grid: cover, position ${index + 1}; also in the Home work row; also related-project cards.
+- Portfolio grid: cover, position ${index + 1}; ${project.sample ? 'sample image, so not on Home' : 'also in the Home work row'}; also related-project cards.
 - Case Study: \`/portfolio/${project.slug}\`; renders images in array order in the existing full-width figure style.
 - Optional service links: ${(project.services || []).join(', ') || 'None supplied'} (data only; no new visible service panel).
 
